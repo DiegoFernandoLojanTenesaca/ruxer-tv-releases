@@ -57,6 +57,8 @@ jobs:
           persist-credentials: false
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
+        with:
+          key: ubuntu-22.04
       - run: sudo apt-get update && sudo apt-get install --yes libudev-dev libfontconfig-dev libxkbcommon-dev libwayland-dev libdbus-1-dev libass9 libpulse0 libasound2
       - run: bash scripts/fetch-mpv.sh
       - run: bash scripts/fetch-wallpapers.sh
