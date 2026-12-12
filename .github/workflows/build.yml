@@ -69,6 +69,7 @@ jobs:
   android:
     runs-on: ubuntu-24.04
     strategy:
+      fail-fast: false
       matrix:
         target: [aarch64-linux-android, armv7-linux-androideabi, x86_64-linux-android]
     steps:
@@ -95,13 +96,14 @@ jobs:
           yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "ndk;30.0.16248370" > /dev/null
           echo "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/30.0.16248370" >> "$GITHUB_ENV"
       - run: bash scripts/fetch-mpv-android.sh
+      - run: bash scripts/fetch-wallpapers.sh
       - run: echo "$ANDROID_KEYSTORE" | base64 --decode > "$RUNNER_TEMP/release.keystore"
         env:
           ANDROID_KEYSTORE: ${{ secrets.ANDROID_KEYSTORE }}
       - run: bash scripts/build-android.sh ${{ matrix.target }}
         env:
           RUXER_ANDROID_KEYSTORE: ${{ runner.temp }}/release.keystore
-          RUXER_ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          RUXER_ANDROID_KEY_ALIAS: ruxer-tv
           RUXER_ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
           RUXER_ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
       - uses: actions/upload-artifact@v7
