@@ -137,9 +137,46 @@ jobs:
           path: target/macos/*.dmg
           if-no-files-found: error
 
+  web:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ env.SOURCE }}
+          ref: ${{ inputs.version }}
+          token: ${{ secrets.SOURCE_TOKEN }}
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: wasm32
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - run: sudo apt-get update && sudo apt-get install --yes clang llvm zip
+      - run: echo "BINDGEN=$(sed -n '/^name = "wasm-bindgen"$/{n;s/^version = "\(.*\)"/\1/p;}' Cargo.lock)" >> "$GITHUB_ENV"
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: wasm-bindgen@${{ env.BINDGEN }}
+      - run: npm install --global @webos-tools/cli
+      - run: bash scripts/fetch-wallpapers.sh
+      - run: bash scripts/build-web.sh
+        env:
+          CC_wasm32_unknown_unknown: clang
+          AR_wasm32_unknown_unknown: llvm-ar
+      - uses: actions/upload-artifact@v7
+        with:
+          name: web
+          path: |
+            target/web/*.zip
+            target/web/*.ipk
+          if-no-files-found: error
+
   release:
     if: inputs.publish
-    needs: [windows, linux, android, macos]
+    needs: [windows, linux, android, macos, web]
     runs-on: ubuntu-24.04
     permissions:
       contents: write
