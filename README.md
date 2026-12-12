@@ -11,20 +11,20 @@
 <table align="center">
   <tr>
     <td align="center"><b>13.000+</b><br><sub>canales en vivo<br>live channels</sub></td>
-    <td align="center"><b>67.000+</b><br><sub>emisoras de radio<br>radio stations</sub></td>
-    <td align="center"><b>590+</b><br><sub>películas y series<br>movies and series</sub></td>
-    <td align="center"><b>~60 MB</b><br><sub>de memoria en reposo<br>memory at rest</sub></td>
+    <td align="center"><b>68.000+</b><br><sub>emisoras de radio<br>radio stations</sub></td>
+    <td align="center"><b>23.000+</b><br><sub>películas<br>movies</sub></td>
+    <td align="center"><b>8.900+</b><br><sub>series<br>series</sub></td>
   </tr>
 </table>
 
 <table>
   <tr>
     <td width="50%"><img src="docs/radio.jpg" alt="Radio en filas por país · Radio in rows by country"></td>
-    <td width="50%"><img src="docs/ajustes.jpg" alt="Temas y diseños de Inicio · Themes and Home layouts"></td>
+    <td width="50%"><img src="docs/ajustes.jpg" alt="Modo, temas y diseños de Inicio · Mode, themes and Home layouts"></td>
   </tr>
   <tr>
     <td width="50%"><img src="docs/fondos.jpg" alt="Fondos · Backgrounds"></td>
-    <td width="50%"><img src="docs/rendimiento.jpg" alt="Rendimiento con 62 MB de memoria · Performance with 62 MB of memory"></td>
+    <td width="50%"><img src="docs/pistas.jpg" alt="Audio y subtítulos en tres columnas · Audio and subtitles in three columns"></td>
   </tr>
   <tr>
     <td width="50%"><img src="docs/escritorio.jpg" alt="Tamaño Escritorio · Desktop size"><p align="center"><sub>Escritorio · Desktop</sub></p></td>
@@ -36,18 +36,18 @@
 
 ### Lo que trae
 
-- **Un Inicio que te sigue:** carrusel de destacadas y filas como Porque viste, Más con tu actor, Recién agregadas, Mejor valoradas, tres géneros al día, Películas cortas para esta noche y Clásicos
+- **Un Inicio que te sigue:** carrusel de destacadas y filas como Seguir viendo, Porque viste, Más con tu actor, Recién agregadas, Mejor valoradas, tres géneros al día, Películas cortas para esta noche y Clásicos
 - **Filas por ánimo y por temporada:** Para reír, Para llorar y Adrenalina; Para esta Navidad en diciembre y Noche de terror en octubre
-- **Explorar:** cada género, cada década y cada colección en una tarjeta, con filtros por tipo y cuatro órdenes
-- **Fichas completas:** fondos en HD, logo del título, póster, nota de IMDb, dirección y reparto; los géneros de la ficha abren su estante en Explorar
+- **Explorar:** cada género y cada década en una tarjeta, con filtros por tipo y cuatro órdenes
+- **Películas y series:** más de 23.000 películas y 8.900 series, con fondos en HD, logo del título, nota de IMDb, dirección y reparto; lo que dejaste a medias sigue donde quedó, aunque cierres la app
 - **TV en vivo:** canales de todo el mundo sin repetidos, vista previa y pausa con retroceso de hasta 30 minutos
 - **Radio:** emisoras por país con 13 géneros, alarma y temporizador para dormir
 - **Tus propias fuentes:** listas M3U y cuentas Xtream
-- **Reproductor:** dentro de la ventana con aceleración por hardware, idioma de audio y subtítulos con tamaño, color y fondo, mini reproductor y ventana flotante siempre visible
-- **Perfiles:** cada uno con sus favoritos, listas, historial, tema e idioma; perfil Niños con PIN y su propio Explorar, solo con lo infantil
-- **A tu gusto:** ocho temas, seis diseños de Inicio, 145 fondos y tres tamaños de interfaz: Escritorio, Mediana y Televisor
+- **Reproductor:** dentro de la ventana con aceleración por hardware, audio y subtítulos en un panel de tres columnas, el siguiente episodio solo, mini reproductor y ventana flotante siempre visible
+- **Perfiles:** cada uno con sus favoritos, listas, historial, tema e idioma; perfil Niños con PIN, solo con lo infantil
+- **A tu gusto:** modo claro, oscuro o automático, ocho temas, seis diseños de Inicio, 145 fondos y tres tamaños de interfaz: Escritorio, Intermedio y Televisor
 - **Teclado, ratón o mando**, en español o inglés
-- **Liviana:** escrita en Rust, sin navegador por dentro, unos 60 MB de memoria en reposo
+- **Nativa:** escrita en Rust con Dioxus y Blitz, sin navegador por dentro; la ventana abre en poco más de un segundo
 
 Las novedades de cada versión están en [Releases](https://github.com/DiegoFernandoLojanTenesaca/ruxer-tv-releases/releases).
 
@@ -72,12 +72,15 @@ Las novedades de cada versión están en [Releases](https://github.com/DiegoFern
 | Enter | Abrir o elegir |
 | Esc | Volver |
 | F3 | Buscar |
-| Ctrl + Re Pág / Av Pág | Sección anterior o siguiente |
-| Inicio / Fin | Primera o última fila |
-| F | Agregar a favoritos |
-| Espacio | Pausar o seguir, en el reproductor |
-| ← / → | Retroceder o adelantar 10 segundos, con los controles ocultos |
-| F11 | Pantalla completa |
+| Ctrl + Tab / Ctrl + Mayús + Tab | Sección siguiente o anterior |
+| Ctrl + 1 a Ctrl + 6 | Ir a una sección |
+| Ctrl + , | Ajustes |
+| Alt + ← / Alt + → | Atrás o adelante |
+| Espacio o K | Pausar o seguir, en el reproductor |
+| M | Silenciar |
+| ← / → | Saltar 5 segundos o cambiar de canal, con los controles ocultos |
+| F | Pantalla completa del video |
+| F11 | Ventana en pantalla completa |
 
 ### Mando
 
@@ -86,15 +89,15 @@ Las novedades de cada versión están en [Releases](https://github.com/DiegoFern
 | Cruceta | Moverse |
 | A | Abrir o elegir |
 | B | Volver |
-| X | Agregar a favoritos |
+| X | Pantalla completa en el reproductor |
 | Y | Buscar |
-| LT / RT | Sección anterior o siguiente |
+| LB / RB | Sección anterior o siguiente |
 
 ### Preguntas
 
-**¿Se ve muy grande o muy pequeña?** Ajustes > Apariencia > Tamaño de la interfaz: Escritorio para monitores, Televisor para verla de lejos.
+**¿Se ve muy grande o muy pequeña?** Ajustes > Apariencia > Tamaño de la interfaz: Escritorio para monitores, Intermedio en medio y Televisor para verla de lejos.
 
-**¿Dónde guarda mis cosas?** Perfiles, favoritos, listas y ajustes viven en `%APPDATA%\Ruxer TV`; las imágenes y el catálogo guardado, en `%LOCALAPPDATA%\Ruxer TV`. Ajustes > Datos y caché hace copias de seguridad y limpia la caché.
+**¿Dónde guarda mis cosas?** Perfiles, favoritos, listas, ajustes, el catálogo guardado y las copias de seguridad viven en `%APPDATA%\Ruxer TV`; las imágenes, en `%LOCALAPPDATA%\Ruxer TV`. Ajustes > Datos y caché hace copias de seguridad y limpia la caché.
 
 **¿Cómo la desinstalo?** Configuración de Windows > Aplicaciones > Aplicaciones instaladas > Ruxer TV > Desinstalar. Tus datos quedan por si vuelves; para borrar todo, elimina también las dos carpetas de arriba.
 
@@ -113,18 +116,18 @@ Sin cuenta, sin telemetría, sin servidores locales ni puertos abiertos. La bús
 
 ### Highlights
 
-- **Home that follows you:** a featured carousel and rows like Because you watched, More with an actor, Just added, Top rated, three genres a day, Short movies for tonight and Classics
+- **Home that follows you:** a featured carousel and rows like Continue watching, Because you watched, More with an actor, Just added, Top rated, three genres a day, Short movies for tonight and Classics
 - **Mood and season rows:** For a laugh, For a good cry and Adrenaline; For this Christmas in December and Horror night in October
-- **Explore:** every genre, decade and collection as a card, with kind filters and four ways to sort
-- **Rich details:** HD backdrops, title logos, poster, IMDb rating, director and cast; the genres on a detail sheet open their shelf in Explore
+- **Explore:** every genre and decade as a card, with kind filters and four ways to sort
+- **Movies and series:** over 23,000 movies and 8,900 series, with HD backdrops, title logos, IMDb rating, director and cast; what you left halfway picks up where it stopped, even after closing the app
 - **Live TV:** channels from around the world without repeats, a live preview, and pause and rewind up to 30 minutes
 - **Radio:** stations by country with 13 genres, an alarm and a sleep timer
 - **Your own sources:** M3U lists and Xtream accounts
-- **Player:** inside the window with hardware decoding, audio and subtitle language with subtitle size, color and background, a mini player and an always-on-top floating window
-- **Profiles:** each with its favorites, lists, history, theme and language; a Kids profile with a PIN and its own Explore, with kids titles only
-- **Your look:** eight themes, six Home layouts, 145 backgrounds and three interface sizes: Desktop, Medium and Television
+- **Player:** inside the window with hardware decoding, audio and subtitles in a three-column panel, the next episode by itself, a mini player and an always-on-top floating window
+- **Profiles:** each with its favorites, lists, history, theme and language; a Kids profile with a PIN, with kids titles only
+- **Your look:** light, dark or automatic mode, eight themes, six Home layouts, 145 backgrounds and three interface sizes: Desktop, Medium and Television
 - **Keyboard, mouse or gamepad**, in Spanish or English
-- **Light:** written in Rust, no browser inside, about 60 MB of memory at rest
+- **Native:** written in Rust with Dioxus and Blitz, no browser inside; the window opens in just over a second
 
 What is new in each version is in [Releases](https://github.com/DiegoFernandoLojanTenesaca/ruxer-tv-releases/releases).
 
@@ -149,12 +152,15 @@ What is new in each version is in [Releases](https://github.com/DiegoFernandoLoj
 | Enter | Open or choose |
 | Esc | Back |
 | F3 | Search |
-| Ctrl + Page Up / Page Down | Previous or next section |
-| Home / End | First or last row |
-| F | Add to favorites |
-| Space | Pause or resume, in the player |
-| ← / → | Back or forward 10 seconds, with the controls hidden |
-| F11 | Fullscreen |
+| Ctrl + Tab / Ctrl + Shift + Tab | Next or previous section |
+| Ctrl + 1 to Ctrl + 6 | Go to a section |
+| Ctrl + , | Settings |
+| Alt + ← / Alt + → | Back or forward |
+| Space or K | Pause or resume, in the player |
+| M | Mute |
+| ← / → | Skip 5 seconds or change channel, with the controls hidden |
+| F | Video full screen |
+| F11 | Window full screen |
 
 ### Gamepad
 
@@ -163,15 +169,15 @@ What is new in each version is in [Releases](https://github.com/DiegoFernandoLoj
 | D-pad | Move |
 | A | Open or choose |
 | B | Back |
-| X | Add to favorites |
+| X | Full screen in the player |
 | Y | Search |
-| LT / RT | Previous or next section |
+| LB / RB | Previous or next section |
 
 ### Questions
 
-**Too big or too small?** Settings > Appearance > Interface size: Desktop for monitors, Television to watch from the couch.
+**Too big or too small?** Settings > Appearance > Interface size: Desktop for monitors, Medium in between and Television to watch from the couch.
 
-**Where does it keep my things?** Profiles, favorites, lists and settings live in `%APPDATA%\Ruxer TV`; images and the saved catalog in `%LOCALAPPDATA%\Ruxer TV`. Settings > Data and cache makes backups and clears the cache.
+**Where does it keep my things?** Profiles, favorites, lists, settings, the saved catalog and the backups live in `%APPDATA%\Ruxer TV`; images in `%LOCALAPPDATA%\Ruxer TV`. Settings > Data and cache makes backups and clears the cache.
 
 **How do I uninstall it?** Windows Settings > Apps > Installed apps > Ruxer TV > Uninstall. Your data stays in case you come back; to remove everything, also delete the two folders above.
 
@@ -186,4 +192,3 @@ What is new in each version is in [Releases](https://github.com/DiegoFernandoLoj
 
 No account, no telemetry, no local servers or open ports. The update check only asks GitHub for the latest version.
 
-<p align="center"><a href="https://slint.dev"><img src="made-with-slint.svg" height="48" alt="Made with Slint"></a></p>
