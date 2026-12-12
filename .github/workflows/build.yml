@@ -47,7 +47,7 @@ jobs:
           if-no-files-found: error
 
   linux:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-22.04
     steps:
       - uses: actions/checkout@v7
         with:
@@ -57,7 +57,8 @@ jobs:
           persist-credentials: false
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
-      - run: sudo apt-get update && sudo apt-get install --yes libmpv-dev libudev-dev libfontconfig-dev libxkbcommon-dev libwayland-dev libdbus-1-dev
+      - run: sudo apt-get update && sudo apt-get install --yes libudev-dev libfontconfig-dev libxkbcommon-dev libwayland-dev libdbus-1-dev libass9 libpulse0 libasound2
+      - run: bash scripts/fetch-mpv.sh
       - run: bash scripts/fetch-wallpapers.sh
       - run: bash scripts/build-linux.sh
       - uses: actions/upload-artifact@v7
@@ -95,7 +96,7 @@ jobs:
       - run: |
           yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "ndk;30.0.16248370" > /dev/null
           echo "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/30.0.16248370" >> "$GITHUB_ENV"
-      - run: bash scripts/fetch-mpv-android.sh
+      - run: bash scripts/fetch-mpv.sh android
       - run: bash scripts/fetch-wallpapers.sh
       - run: echo "$ANDROID_KEYSTORE" | base64 --decode > "$RUNNER_TEMP/release.keystore"
         env:
@@ -112,9 +113,31 @@ jobs:
           path: target/android/*.apk
           if-no-files-found: error
 
+  macos:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ env.SOURCE }}
+          ref: ${{ inputs.version }}
+          token: ${{ secrets.SOURCE_TOKEN }}
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-apple-darwin,x86_64-apple-darwin
+      - uses: Swatinem/rust-cache@v2
+      - run: bash scripts/fetch-mpv.sh
+      - run: bash scripts/fetch-wallpapers.sh
+      - run: bash scripts/build-macos.sh
+      - uses: actions/upload-artifact@v7
+        with:
+          name: macos
+          path: target/macos/*.dmg
+          if-no-files-found: error
+
   release:
     if: inputs.publish
-    needs: [windows, linux, android]
+    needs: [windows, linux, android, macos]
     runs-on: ubuntu-24.04
     permissions:
       contents: write
