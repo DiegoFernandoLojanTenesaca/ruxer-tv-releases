@@ -1,0 +1,135 @@
+name: Build
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Tag of the source repository to build
+        required: true
+      publish:
+        description: Publish the packages as the release of that version
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ inputs.version }}
+
+env:
+  SOURCE: DiegoFernandoLojanTenesaca/ruxer-tv
+  CARGO_TERM_COLOR: never
+
+jobs:
+  windows:
+    runs-on: windows-2025
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ env.SOURCE }}
+          ref: ${{ inputs.version }}
+          token: ${{ secrets.SOURCE_TOKEN }}
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - run: choco install innosetup --yes --no-progress
+      - run: bash scripts/fetch-mpv.sh
+      - run: bash scripts/fetch-wallpapers.sh
+      - run: bash scripts/build-installer.sh
+      - uses: actions/upload-artifact@v7
+        with:
+          name: windows
+          path: target/installer/*.exe
+          if-no-files-found: error
+
+  linux:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ env.SOURCE }}
+          ref: ${{ inputs.version }}
+          token: ${{ secrets.SOURCE_TOKEN }}
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - run: sudo apt-get update && sudo apt-get install --yes libmpv-dev libudev-dev libfontconfig-dev libxkbcommon-dev libwayland-dev libdbus-1-dev
+      - run: bash scripts/fetch-wallpapers.sh
+      - run: bash scripts/build-linux.sh
+      - uses: actions/upload-artifact@v7
+        with:
+          name: linux
+          path: target/linux/*.AppImage
+          if-no-files-found: error
+
+  android:
+    runs-on: ubuntu-24.04
+    strategy:
+      matrix:
+        target: [aarch64-linux-android, armv7-linux-androideabi, x86_64-linux-android]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ env.SOURCE }}
+          ref: ${{ inputs.version }}
+          token: ${{ secrets.SOURCE_TOKEN }}
+          persist-credentials: false
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.target }}
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: ${{ matrix.target }}
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: dioxus-cli@0.8.0-alpha.4
+      - run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "ndk;30.0.16248370" > /dev/null
+          echo "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/30.0.16248370" >> "$GITHUB_ENV"
+      - run: bash scripts/fetch-mpv-android.sh
+      - run: echo "$ANDROID_KEYSTORE" | base64 --decode > "$RUNNER_TEMP/release.keystore"
+        env:
+          ANDROID_KEYSTORE: ${{ secrets.ANDROID_KEYSTORE }}
+      - run: bash scripts/build-android.sh ${{ matrix.target }}
+        env:
+          RUXER_ANDROID_KEYSTORE: ${{ runner.temp }}/release.keystore
+          RUXER_ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          RUXER_ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          RUXER_ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+      - uses: actions/upload-artifact@v7
+        with:
+          name: android-${{ matrix.target }}
+          path: target/android/*.apk
+          if-no-files-found: error
+
+  release:
+    if: inputs.publish
+    needs: [windows, linux, android]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ env.SOURCE }}
+          ref: ${{ inputs.version }}
+          token: ${{ secrets.SOURCE_TOKEN }}
+          persist-credentials: false
+          sparse-checkout: CHANGELOG.md
+          sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@v8
+        with:
+          path: packages
+          merge-multiple: true
+      - run: gh release create "$VERSION" packages/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Ruxer TV $VERSION" --notes-file CHANGELOG.md --latest
+        env:
+          VERSION: ${{ inputs.version }}
+          GH_TOKEN: ${{ github.token }}
