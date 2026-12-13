@@ -37,13 +37,19 @@ jobs:
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
       - run: choco install innosetup --yes --no-progress
+      - run: |
+          dotnet tool install --global wix --version "7.*"
+          cygpath -w ~/.dotnet/tools >> "$GITHUB_PATH"
+          ~/.dotnet/tools/wix eula accept wix7
       - run: bash scripts/fetch-mpv.sh
       - run: bash scripts/fetch-wallpapers.sh
       - run: bash scripts/build-installer.sh
       - uses: actions/upload-artifact@v7
         with:
           name: windows
-          path: target/installer/*.exe
+          path: |
+            target/installer/*.exe
+            target/installer/*.msi
           if-no-files-found: error
 
   linux:
@@ -59,14 +65,17 @@ jobs:
       - uses: Swatinem/rust-cache@v2
         with:
           key: ubuntu-22.04
-      - run: sudo apt-get update && sudo apt-get install --yes libudev-dev libfontconfig-dev libxkbcommon-dev libwayland-dev libdbus-1-dev libass9 libpulse0 libasound2
+      - run: sudo apt-get update && sudo apt-get install --yes libudev-dev libfontconfig-dev libxkbcommon-dev libwayland-dev libdbus-1-dev libass9 libpulse0 libasound2 dpkg-dev rpm
       - run: bash scripts/fetch-mpv.sh
       - run: bash scripts/fetch-wallpapers.sh
       - run: bash scripts/build-linux.sh
       - uses: actions/upload-artifact@v7
         with:
           name: linux
-          path: target/linux/*.AppImage
+          path: |
+            target/linux/*.AppImage
+            target/linux/*.deb
+            target/linux/*.rpm
           if-no-files-found: error
 
   android:
@@ -100,11 +109,12 @@ jobs:
           echo "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/30.0.16248370" >> "$GITHUB_ENV"
       - run: bash scripts/fetch-mpv.sh android
       - run: bash scripts/fetch-wallpapers.sh
-      - run: echo "$ANDROID_KEYSTORE" | base64 --decode > "$RUNNER_TEMP/release.keystore"
+      - &keystore
+        run: echo "$ANDROID_KEYSTORE" | base64 --decode > "$RUNNER_TEMP/release.keystore"
         env:
           ANDROID_KEYSTORE: ${{ secrets.ANDROID_KEYSTORE }}
       - run: bash scripts/build-android.sh ${{ matrix.target }}
-        env:
+        env: &signing
           RUXER_ANDROID_KEYSTORE: ${{ runner.temp }}/release.keystore
           RUXER_ANDROID_KEY_ALIAS: ruxer-tv
           RUXER_ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
@@ -113,6 +123,30 @@ jobs:
         with:
           name: android-${{ matrix.target }}
           path: target/android/*.apk
+          if-no-files-found: error
+
+  android-universal:
+    needs: android
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ env.SOURCE }}
+          ref: ${{ inputs.version }}
+          token: ${{ secrets.SOURCE_TOKEN }}
+          persist-credentials: false
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: android-*
+          path: target/android
+          merge-multiple: true
+      - *keystore
+      - run: bash scripts/build-android-universal.sh
+        env: *signing
+      - uses: actions/upload-artifact@v7
+        with:
+          name: android-universal
+          path: target/android/*-universal.apk
           if-no-files-found: error
 
   macos:
@@ -176,7 +210,7 @@ jobs:
 
   release:
     if: inputs.publish
-    needs: [windows, linux, android, macos, web]
+    needs: [windows, linux, android, android-universal, macos, web]
     runs-on: ubuntu-24.04
     permissions:
       contents: write

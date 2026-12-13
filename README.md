@@ -58,15 +58,19 @@ En [la última versión](https://github.com/DiegoFernandoLojanTenesaca/ruxer-tv-
 | Archivo | Para |
 |:--|:--|
 | `ruxer-tv-<versión>-setup.exe` | Windows 11 de 64 bits |
+| `ruxer-tv-<versión>-windows-x86_64.msi` | Windows 11 de 64 bits, para todos los usuarios del equipo o para instalar en varias PC con GPO o Intune; pide permisos de administrador |
 | `ruxer-tv-<versión>-macos-universal.dmg` | Mac con Apple Silicon o Intel |
-| `ruxer-tv-<versión>-linux-x86_64.AppImage` | Linux de 64 bits con procesador Intel o AMD |
+| `ruxer-tv-<versión>-linux-x86_64.AppImage` | Cualquier Linux de 64 bits con procesador Intel o AMD, sin instalar |
+| `ruxer-tv-<versión>-linux-x86_64.deb` | Debian 12, Ubuntu 22.04, Linux Mint y derivados, o más nuevos |
+| `ruxer-tv-<versión>-linux-x86_64.rpm` | Fedora, openSUSE y otros Linux con paquetes rpm |
+| `ruxer-tv-<versión>-android-universal.apk` | Cualquier teléfono, tableta o televisor con Android 8 o más nuevo; trae las tres versiones de abajo y Android usa la de tu equipo |
 | `ruxer-tv-<versión>-android-aarch64.apk` | Casi todos los teléfonos, tabletas y televisores con Android 8 o más nuevo |
 | `ruxer-tv-<versión>-android-arm.apk` | Cajas de TV y teléfonos Android viejos de 32 bits |
 | `ruxer-tv-<versión>-android-x86_64.apk` | Emuladores de Android y equipos Android con procesador Intel o AMD |
 | `ruxer-tv-<versión>-extension.zip` | Chrome, Edge y otros navegadores basados en Chromium |
 | `ruxer-tv-<versión>-webos.ipk` | Televisores LG con webOS |
 
-Si no sabes qué APK usar, prueba `aarch64`; si Android no lo deja instalar, usa `arm`.
+Si no sabes qué APK usar, descarga el `universal`: pesa más, pero funciona en todos. La app se actualiza sola con el mismo formato que instalaste.
 
 ### Instalar en Windows
 
@@ -155,15 +159,19 @@ What is new in each version is in [Releases](https://github.com/DiegoFernandoLoj
 | File | For |
 |:--|:--|
 | `ruxer-tv-<version>-setup.exe` | 64-bit Windows 11 |
+| `ruxer-tv-<version>-windows-x86_64.msi` | 64-bit Windows 11, for every user of the computer or to deploy to many PCs with GPO or Intune; asks for administrator rights |
 | `ruxer-tv-<version>-macos-universal.dmg` | Macs with Apple Silicon or Intel |
-| `ruxer-tv-<version>-linux-x86_64.AppImage` | 64-bit Linux on Intel or AMD |
+| `ruxer-tv-<version>-linux-x86_64.AppImage` | Any 64-bit Linux on Intel or AMD, nothing to install |
+| `ruxer-tv-<version>-linux-x86_64.deb` | Debian 12, Ubuntu 22.04, Linux Mint and derivatives, or newer |
+| `ruxer-tv-<version>-linux-x86_64.rpm` | Fedora, openSUSE and other Linux with rpm packages |
+| `ruxer-tv-<version>-android-universal.apk` | Any phone, tablet or TV with Android 8 or newer; it carries the three builds below and Android uses the one for your device |
 | `ruxer-tv-<version>-android-aarch64.apk` | Almost every phone, tablet and TV with Android 8 or newer |
 | `ruxer-tv-<version>-android-arm.apk` | Older 32-bit TV boxes and Android phones |
 | `ruxer-tv-<version>-android-x86_64.apk` | Android emulators and Android devices with Intel or AMD processors |
 | `ruxer-tv-<version>-extension.zip` | Chrome, Edge and other Chromium browsers |
 | `ruxer-tv-<version>-webos.ipk` | LG TVs with webOS |
 
-If you are not sure which APK to use, try `aarch64`; if Android will not install it, use `arm`.
+If you are not sure which APK to use, download the `universal` one: it is bigger, but it works on all of them. The app updates itself in the same format you installed.
 
 ### Install on Windows
 
