@@ -104,6 +104,12 @@ jobs:
       - uses: taiki-e/install-action@v2
         with:
           tool: dioxus-cli@0.8.0-alpha.4
+      - uses: actions/cache@v6
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ matrix.target }}-dioxus-0.8.0-alpha.4
       - run: |
           yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "ndk;30.0.16248370" > /dev/null
           echo "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/30.0.16248370" >> "$GITHUB_ENV"
