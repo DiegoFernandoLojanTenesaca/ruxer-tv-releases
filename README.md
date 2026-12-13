@@ -2,11 +2,11 @@
 
 <h1 align="center">Ruxer TV</h1>
 
-<p align="center">TV en vivo, películas, series y radio para Windows, en una sola app nativa y liviana<br><sub>Live TV, movies, series and radio for Windows, in one light native app</sub></p>
+<p align="center">TV en vivo, películas, series y radio para Windows, macOS, Linux, Android, televisores y el navegador, en una sola app liviana<br><sub>Live TV, movies, series and radio for Windows, macOS, Linux, Android, TVs and the browser, in one light app</sub></p>
 
 <p align="center"><a href="#español"><b>Español</b></a> · <a href="#english"><b>English</b></a></p>
 
-<p align="center"><a href="https://github.com/DiegoFernandoLojanTenesaca/ruxer-tv-releases/releases/latest"><b>Descargar para Windows · Download for Windows</b></a></p>
+<p align="center"><a href="https://github.com/DiegoFernandoLojanTenesaca/ruxer-tv-releases/releases/latest"><b>Descargar · Download</b></a></p>
 
 <table align="center">
   <tr>
@@ -51,7 +51,24 @@
 
 Las novedades de cada versión están en [Releases](https://github.com/DiegoFernandoLojanTenesaca/ruxer-tv-releases/releases).
 
-### Instalar
+### Qué descargar
+
+En [la última versión](https://github.com/DiegoFernandoLojanTenesaca/ruxer-tv-releases/releases/latest) hay un archivo por sistema:
+
+| Archivo | Para |
+|:--|:--|
+| `ruxer-tv-<versión>-setup.exe` | Windows 11 de 64 bits |
+| `ruxer-tv-<versión>-macos-universal.dmg` | Mac con Apple Silicon o Intel |
+| `ruxer-tv-<versión>-linux-x86_64.AppImage` | Linux de 64 bits con procesador Intel o AMD |
+| `ruxer-tv-<versión>-android-aarch64.apk` | Casi todos los teléfonos, tabletas y televisores con Android 8 o más nuevo |
+| `ruxer-tv-<versión>-android-arm.apk` | Cajas de TV y teléfonos Android viejos de 32 bits |
+| `ruxer-tv-<versión>-android-x86_64.apk` | Emuladores de Android y equipos Android con procesador Intel o AMD |
+| `ruxer-tv-<versión>-extension.zip` | Chrome, Edge y otros navegadores basados en Chromium |
+| `ruxer-tv-<versión>-webos.ipk` | Televisores LG con webOS |
+
+Si no sabes qué APK usar, prueba `aarch64`; si Android no lo deja instalar, usa `arm`.
+
+### Instalar en Windows
 
 1. Baja `ruxer-tv-<versión>-setup.exe` de la [última versión](https://github.com/DiegoFernandoLojanTenesaca/ruxer-tv-releases/releases/latest)
 2. Ábrelo. Se instala para tu usuario en `%LOCALAPPDATA%\Programs\Ruxer TV`, sin pedir permisos de administrador, con su acceso en el menú Inicio
@@ -105,7 +122,7 @@ Las novedades de cada versión están en [Releases](https://github.com/DiegoFern
 
 ### Requisitos
 
-- Windows 11 x64
+- Uno de los sistemas de [Qué descargar](#qué-descargar)
 - Conexión a internet para cargar el catálogo (después la app abre con lo que guardó)
 
 ### Privacidad
@@ -131,7 +148,24 @@ Sin cuenta, sin telemetría, sin servidores locales ni puertos abiertos. La bús
 
 What is new in each version is in [Releases](https://github.com/DiegoFernandoLojanTenesaca/ruxer-tv-releases/releases).
 
-### Install
+### What to download
+
+[The latest release](https://github.com/DiegoFernandoLojanTenesaca/ruxer-tv-releases/releases/latest) has one file per system:
+
+| File | For |
+|:--|:--|
+| `ruxer-tv-<version>-setup.exe` | 64-bit Windows 11 |
+| `ruxer-tv-<version>-macos-universal.dmg` | Macs with Apple Silicon or Intel |
+| `ruxer-tv-<version>-linux-x86_64.AppImage` | 64-bit Linux on Intel or AMD |
+| `ruxer-tv-<version>-android-aarch64.apk` | Almost every phone, tablet and TV with Android 8 or newer |
+| `ruxer-tv-<version>-android-arm.apk` | Older 32-bit TV boxes and Android phones |
+| `ruxer-tv-<version>-android-x86_64.apk` | Android emulators and Android devices with Intel or AMD processors |
+| `ruxer-tv-<version>-extension.zip` | Chrome, Edge and other Chromium browsers |
+| `ruxer-tv-<version>-webos.ipk` | LG TVs with webOS |
+
+If you are not sure which APK to use, try `aarch64`; if Android will not install it, use `arm`.
+
+### Install on Windows
 
 1. Download `ruxer-tv-<version>-setup.exe` from the [latest release](https://github.com/DiegoFernandoLojanTenesaca/ruxer-tv-releases/releases/latest)
 2. Open it. It installs for your user in `%LOCALAPPDATA%\Programs\Ruxer TV`, without admin rights, with a Start menu shortcut
@@ -185,7 +219,7 @@ What is new in each version is in [Releases](https://github.com/DiegoFernandoLoj
 
 ### Requirements
 
-- Windows 11 x64
+- One of the systems in [What to download](#what-to-download)
 - An internet connection to load the catalog (after that, the app opens with what it saved)
 
 ### Privacy
