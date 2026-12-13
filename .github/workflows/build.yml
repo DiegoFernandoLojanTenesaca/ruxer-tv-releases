@@ -197,3 +197,7 @@ jobs:
         env:
           VERSION: ${{ inputs.version }}
           GH_TOKEN: ${{ github.token }}
+      - run: gh release create "$VERSION" packages/* --repo "$SOURCE" --verify-tag --title "Ruxer TV $VERSION" --notes-file CHANGELOG.md --latest
+        env:
+          VERSION: ${{ inputs.version }}
+          GH_TOKEN: ${{ secrets.SOURCE_TOKEN }}
