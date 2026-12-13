@@ -1,0 +1,53 @@
+name: Catalog
+
+on:
+  schedule:
+    - cron: "17 4 * * *"
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Tag or branch of the source repository to index with, the latest release when empty
+
+permissions:
+  contents: write
+
+concurrency:
+  group: catalog
+
+env:
+  SOURCE: DiegoFernandoLojanTenesaca/ruxer-tv
+  CARGO_TERM_COLOR: never
+  GH_TOKEN: ${{ github.token }}
+  TAG: catalog
+
+jobs:
+  catalog:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 180
+    steps:
+      - id: source
+        run: echo "ref=${VERSION:-$(gh release view --repo "$GITHUB_REPOSITORY" --json tagName --jq .tagName)}" >> "$GITHUB_OUTPUT"
+        env:
+          VERSION: ${{ inputs.version }}
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ env.SOURCE }}
+          ref: ${{ steps.source.outputs.ref }}
+          token: ${{ secrets.SOURCE_TOKEN }}
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: catalog
+      - run: bash scripts/linux-deps.sh
+      - run: bash scripts/fetch-mpv.sh
+      - run: gh release view "$TAG" --repo "$GITHUB_REPOSITORY" > /dev/null || gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --prerelease --latest=false --title "Catálogo · Catalog" --notes "$NOTES"
+        env:
+          NOTES: "Catálogo ya indexado que Ruxer TV descarga sola al abrir; no hace falta bajarlo a mano. · Ruxer TV's indexed catalog, which the app downloads by itself when it opens; there is no need to download it by hand."
+      - run: |
+          catalog="$RUNNER_TEMP/catalog"
+          mkdir -p "$catalog"
+          gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --dir "$catalog" || [ -z "$(gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[]')" ]
+          before="$(cat "$catalog"/* 2> /dev/null | sha256sum)"
+          bash scripts/build-catalog.sh "$catalog"
+          [ "$(cat "$catalog"/* | sha256sum)" = "$before" ] || gh release upload "$TAG" "$catalog"/* --repo "$GITHUB_REPOSITORY" --clobber
