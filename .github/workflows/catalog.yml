@@ -20,6 +20,7 @@ env:
   GH_TOKEN: ${{ github.token }}
   TAG: catalog
   TOR_TUNNEL: 127.0.0.1:8118
+  COUNTRIES: mx cl pe cr ca ua au
 
 jobs:
   catalog:
@@ -43,21 +44,26 @@ jobs:
       - run: bash scripts/linux-deps.sh
       - run: bash scripts/fetch-mpv.sh
       - run: cargo build --release
-      - run: |
-          sudo apt-get install --yes tor tor-geoipdb
-          printf 'ExitNodes %s\nStrictNodes 1\nHTTPTunnelPort %s\n' "$EXITS" "$TOR_TUNNEL" | sudo tee -a /etc/tor/torrc > /dev/null
-          sudo systemctl restart tor
-          timeout 300 bash -c 'until curl -sf -x "http://$TOR_TUNNEL" https://check.torproject.org/api/ip; do sleep 5; done'
-        env:
-          EXITS: "{mx},{br},{ar},{cl},{co},{pe},{ec},{uy},{py},{bo},{cr},{pa},{gt},{do},{sv},{hn},{ni},{ve}"
+      - run: sudo apt-get install --yes tor tor-geoipdb
       - run: gh release view "$TAG" --repo "$GITHUB_REPOSITORY" > /dev/null || gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --prerelease --latest=false --title "Catálogo · Catalog" --notes "$NOTES"
         env:
           NOTES: "Catálogo ya indexado que Ruxer TV descarga sola al abrir; no hace falta bajarlo a mano. · Ruxer TV's indexed catalog, which the app downloads by itself when it opens; there is no need to download it by hand."
-      - timeout-minutes: 20
+      - if: github.event_name == 'schedule'
+        run: sleep "$((RANDOM % 3600))"
+      - timeout-minutes: 60
         run: |
           catalog="$RUNNER_TEMP/catalog"
           mkdir -p "$catalog"
           gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --dir "$catalog" || [ -z "$(gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[]')" ]
           before="$(cat "$catalog"/* 2> /dev/null | sha256sum)"
-          HTTPS_PROXY="http://$TOR_TUNNEL" HTTP_PROXY="http://$TOR_TUNNEL" bash scripts/build-catalog.sh "$catalog"
+          index_from() {
+            printf 'ExitNodes {%s}\nStrictNodes 1\nHTTPTunnelPort %s\n' "$1" "$TOR_TUNNEL" | sudo tee /etc/tor/torrc
+            sudo systemctl restart tor
+            curl -sf -m 20 --retry 6 --retry-all-errors --retry-delay 5 -x "http://$TOR_TUNNEL" https://check.torproject.org/api/ip &&
+              HTTPS_PROXY="http://$TOR_TUNNEL" HTTP_PROXY="http://$TOR_TUNNEL" timeout 10m bash scripts/build-catalog.sh "$catalog"
+          }
+          for country in $(shuf --echo $COUNTRIES); do
+            index_from "$country" && indexed="$country" && break
+          done
+          [ -n "${indexed:-}" ]
           [ "$(cat "$catalog"/* | sha256sum)" = "$before" ] || gh release upload "$TAG" "$catalog"/* --repo "$GITHUB_REPOSITORY" --clobber
