@@ -41,6 +41,14 @@ jobs:
           key: catalog
       - run: bash scripts/linux-deps.sh
       - run: bash scripts/fetch-mpv.sh
+      - run: cargo build --release
+      - run: |
+          sudo apt-get install --yes tor tor-geoipdb torsocks
+          printf 'ExitNodes %s\nStrictNodes 1\n' "$EXITS" | sudo tee -a /etc/tor/torrc > /dev/null
+          sudo systemctl restart tor
+          timeout 300 bash -c 'until curl -sf --socks5-hostname 127.0.0.1:9050 https://check.torproject.org/api/ip; do sleep 5; done'
+        env:
+          EXITS: "{mx},{br},{ar},{cl},{co},{pe},{ec},{uy},{py},{bo},{cr},{pa},{gt},{do},{sv},{hn},{ni},{ve}"
       - run: gh release view "$TAG" --repo "$GITHUB_REPOSITORY" > /dev/null || gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --prerelease --latest=false --title "Catálogo · Catalog" --notes "$NOTES"
         env:
           NOTES: "Catálogo ya indexado que Ruxer TV descarga sola al abrir; no hace falta bajarlo a mano. · Ruxer TV's indexed catalog, which the app downloads by itself when it opens; there is no need to download it by hand."
@@ -49,5 +57,5 @@ jobs:
           mkdir -p "$catalog"
           gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --dir "$catalog" || [ -z "$(gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[]')" ]
           before="$(cat "$catalog"/* 2> /dev/null | sha256sum)"
-          bash scripts/build-catalog.sh "$catalog"
+          torsocks bash scripts/build-catalog.sh "$catalog"
           [ "$(cat "$catalog"/* | sha256sum)" = "$before" ] || gh release upload "$TAG" "$catalog"/* --repo "$GITHUB_REPOSITORY" --clobber
