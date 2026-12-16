@@ -54,7 +54,7 @@ jobs:
         run: |
           catalog="$RUNNER_TEMP/catalog"
           mkdir -p "$catalog"
-          gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --dir "$catalog" || [ -z "$(gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[]')" ]
+          gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --dir "$catalog" --pattern 'catalog.*' --pattern 'radio.*' || [ -z "$(gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[]')" ]
           before="$(cat "$catalog"/* 2> /dev/null | sha256sum)"
           index_from() {
             printf 'ExitNodes {%s}\nStrictNodes 1\nHTTPTunnelPort %s\n' "$1" "$TOR_TUNNEL" | sudo tee /etc/tor/torrc
@@ -67,3 +67,12 @@ jobs:
           done
           [ -n "${indexed:-}" ]
           [ "$(cat "$catalog"/* | sha256sum)" = "$before" ] || gh release upload "$TAG" "$catalog"/* --repo "$GITHUB_REPOSITORY" --clobber
+      - if: ${{ !cancelled() }}
+        timeout-minutes: 60
+        run: |
+          anime="$RUNNER_TEMP/anime"
+          mkdir -p "$anime"
+          gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --dir "$anime" --pattern 'anime.*' || [ -z "$(gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[] | select(.name | startswith("anime."))')" ]
+          before="$(cat "$anime"/* 2> /dev/null | sha256sum)"
+          bash scripts/build-catalog.sh "$anime" --anime-catalog
+          [ "$(cat "$anime"/* | sha256sum)" = "$before" ] || gh release upload "$TAG" "$anime"/* --repo "$GITHUB_REPOSITORY" --clobber
