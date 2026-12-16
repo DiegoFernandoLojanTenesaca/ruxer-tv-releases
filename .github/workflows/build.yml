@@ -271,7 +271,7 @@ jobs:
           mv latest.json packages/
         env:
           VERSION: ${{ inputs.version }}
-      - run: gh release create "$VERSION" packages/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Ruxer TV $VERSION" --notes-file CHANGELOG.md --latest
+      - run: gh release create "$VERSION" packages/* --repo "$GITHUB_REPOSITORY" --title "Ruxer TV $VERSION" --notes-file CHANGELOG.md --latest
         env:
           VERSION: ${{ inputs.version }}
           GH_TOKEN: ${{ github.token }}
