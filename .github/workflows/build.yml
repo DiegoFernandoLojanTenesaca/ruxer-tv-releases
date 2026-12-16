@@ -158,10 +158,6 @@ jobs:
 
   macos:
     runs-on: macos-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        target: [aarch64-apple-darwin, x86_64-apple-darwin]
     steps:
       - uses: actions/checkout@v7
         with:
@@ -171,39 +167,14 @@ jobs:
           persist-credentials: false
       - uses: dtolnay/rust-toolchain@stable
         with:
-          targets: ${{ matrix.target }}
+          targets: aarch64-apple-darwin,x86_64-apple-darwin
       - uses: Swatinem/rust-cache@v2
-        with:
-          key: ${{ matrix.target }}
-      - run: bash scripts/fetch-mpv.sh
-      - run: bash scripts/build-macos.sh ${{ matrix.target }}
-      - uses: actions/upload-artifact@v7
-        with:
-          name: macos-${{ matrix.target }}
-          path: target/macos/*
-          if-no-files-found: error
-
-  macos-universal:
-    needs: macos
-    runs-on: macos-latest
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          repository: ${{ env.SOURCE }}
-          ref: ${{ inputs.version }}
-          token: ${{ secrets.SOURCE_TOKEN }}
-          persist-credentials: false
-      - uses: actions/download-artifact@v8
-        with:
-          pattern: macos-*
-          path: target/macos
-          merge-multiple: true
       - run: bash scripts/fetch-mpv.sh
       - run: bash scripts/fetch-wallpapers.sh
-      - run: bash scripts/build-macos.sh bundle
+      - run: bash scripts/build-macos.sh
       - uses: actions/upload-artifact@v7
         with:
-          name: macos-universal
+          name: macos
           path: target/macos/*.dmg
           if-no-files-found: error
 
@@ -246,7 +217,7 @@ jobs:
 
   release:
     if: inputs.publish
-    needs: [windows, linux, android, android-universal, macos-universal, web]
+    needs: [windows, linux, android, android-universal, macos, web]
     runs-on: ubuntu-24.04
     permissions:
       contents: write
@@ -261,7 +232,6 @@ jobs:
           sparse-checkout-cone-mode: false
       - uses: actions/download-artifact@v8
         with:
-          pattern: '{windows,linux,android-*,macos-universal,web}'
           path: packages
           merge-multiple: true
       - run: |
