@@ -234,6 +234,13 @@ jobs:
         with:
           path: packages
           merge-multiple: true
+      - run: |
+          for package in packages/*; do
+            jq --null-input --arg name "${package##*/}" --arg sha256 "$(sha256sum "$package" | cut -d ' ' -f 1)" --argjson size "$(stat -c %s "$package")" '{($name): {$sha256, $size}}'
+          done | jq --slurp --arg version "$VERSION" --rawfile notes CHANGELOG.md '{$version, $notes, packages: add}' > latest.json
+          mv latest.json packages/
+        env:
+          VERSION: ${{ inputs.version }}
       - run: gh release create "$VERSION" packages/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Ruxer TV $VERSION" --notes-file CHANGELOG.md --latest
         env:
           VERSION: ${{ inputs.version }}
