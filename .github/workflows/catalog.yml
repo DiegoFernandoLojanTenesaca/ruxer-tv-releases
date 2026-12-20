@@ -41,9 +41,7 @@ jobs:
       - uses: Swatinem/rust-cache@v2
         with:
           key: catalog
-      - run: bash scripts/linux-deps.sh
-      - run: bash scripts/fetch-mpv.sh
-      - run: cargo build --release
+      - run: cargo build --release -p ruxer-catalog
       - run: sudo apt-get install --yes tor tor-geoipdb
       - run: gh release view "$TAG" --repo "$GITHUB_REPOSITORY" > /dev/null || gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --prerelease --latest=false --title "Catálogo · Catalog" --notes "$NOTES"
         env:
