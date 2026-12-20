@@ -60,7 +60,7 @@ jobs:
             printf 'ExitNodes {%s}\nStrictNodes 1\nHTTPTunnelPort %s\n' "$1" "$TOR_TUNNEL" | sudo tee /etc/tor/torrc
             sudo systemctl restart tor
             curl -sf -m 20 --retry 6 --retry-all-errors --retry-delay 5 -x "http://$TOR_TUNNEL" https://check.torproject.org/api/ip &&
-              HTTPS_PROXY="http://$TOR_TUNNEL" HTTP_PROXY="http://$TOR_TUNNEL" timeout 10m bash scripts/build-catalog.sh "$catalog"
+              HTTPS_PROXY="http://$TOR_TUNNEL" HTTP_PROXY="http://$TOR_TUNNEL" timeout 35m bash scripts/build-catalog.sh "$catalog"
           }
           for country in $(shuf --echo $COUNTRIES); do
             index_from "$country" && indexed="$country" && break
