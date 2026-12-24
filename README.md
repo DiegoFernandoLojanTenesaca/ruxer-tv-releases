@@ -2,22 +2,28 @@
 
 <h1 align="center">Ruxer TV</h1>
 
-<p align="center">TV en vivo, películas, series y radio para Windows, macOS, Linux, Android, televisores y el navegador, en una sola app liviana<br><sub>Live TV, movies, series and radio for Windows, macOS, Linux, Android, TVs and the browser, in one light app</sub></p>
+<p align="center">TV en vivo, películas, series, anime y radio para Windows, macOS, Linux, Android, televisores y el navegador, en una sola app liviana y gratis<br><sub>Live TV, movies, series, anime and radio for Windows, macOS, Linux, Android, TVs and the browser, in one light and free app</sub></p>
 
 <p align="center"><a href="#español"><b>Español</b></a> · <a href="#english"><b>English</b></a></p>
 
-<p align="center"><a href="https://github.com/DiegoFernandoLojanTenesaca/ruxer-tv-releases/releases/latest"><b>Descargar · Download</b></a></p>
+<p align="center"><a href="https://github.com/DiegoFernandoLojanTenesaca/ruxer-tv-releases/releases/latest"><b>Descargar · Download</b></a> · <a href="https://github.com/DiegoFernandoLojanTenesaca/ruxer-tv-releases/issues"><b>Reportar un problema · Report a problem</b></a></p>
 
 <table align="center">
   <tr>
     <td align="center"><b>13.000+</b><br><sub>canales en vivo<br>live channels</sub></td>
     <td align="center"><b>68.000+</b><br><sub>emisoras de radio<br>radio stations</sub></td>
-    <td align="center"><b>23.000+</b><br><sub>películas<br>movies</sub></td>
-    <td align="center"><b>8.900+</b><br><sub>series<br>series</sub></td>
+    <td align="center"><b>31.000+</b><br><sub>películas<br>movies</sub></td>
+    <td align="center"><b>11.000+</b><br><sub>series<br>series</sub></td>
+    <td align="center"><b>4.400+</b><br><sub>títulos de anime<br>anime titles</sub></td>
+    <td align="center"><b>570+</b><br><sub>audiolibros<br>audiobooks</sub></td>
   </tr>
 </table>
 
 <table>
+  <tr>
+    <td width="50%"><img src="docs/tv-guia.jpg" alt="TV en vivo con lo que dan ahora y lo que sigue · Live TV with what is on now and next"></td>
+    <td width="50%"><img src="docs/audiolibro.jpg" alt="Audiolibros por capítulos · Audiobooks by chapter"></td>
+  </tr>
   <tr>
     <td width="50%"><img src="docs/radio.jpg" alt="Radio en filas por país · Radio in rows by country"></td>
     <td width="50%"><img src="docs/ajustes.jpg" alt="Modo, temas y diseños de Inicio · Mode, themes and Home layouts"></td>
@@ -39,14 +45,18 @@
 - **Un Inicio que te sigue:** carrusel de destacadas y filas como Seguir viendo, Porque viste, Más con tu actor, Recién agregadas, Mejor valoradas, tres géneros al día, Películas cortas para esta noche y Clásicos
 - **Filas por ánimo y por temporada:** Para reír, Para llorar y Adrenalina; Para esta Navidad en diciembre y Noche de terror en octubre
 - **Explorar:** cada género y cada década en una tarjeta, con filtros por tipo y cuatro órdenes
-- **Películas y series:** más de 23.000 películas y 8.900 series, con fondos en HD, logo del título, nota de IMDb, dirección y reparto; lo que dejaste a medias sigue donde quedó, aunque cierres la app
-- **TV en vivo:** canales de todo el mundo sin repetidos, vista previa y pausa con retroceso de hasta 30 minutos
-- **Radio:** emisoras por país con 13 géneros, alarma y temporizador para dormir
+- **Estrenos de hoy:** los capítulos nuevos de las series que tienes en Ruxer
+- **Películas y series:** más de 31.000 películas y 11.000 series, con fondos en HD, logo del título, nota de IMDb, dirección y reparto; lo que dejaste a medias sigue donde quedó, aunque cierres la app
+- **Anime:** más de 4.400 títulos por género, año y orden, subtitulado o doblado
+- **TV en vivo:** canales de todo el mundo sin repetidos, vista previa, lo que dan ahora y lo que sigue en los canales con guía, y pausa con retroceso de hasta 30 minutos
+- **Radio:** emisoras por país con 13 géneros, la canción que suena con su carátula y su letra, alarma y temporizador para dormir
+- **Audiolibros:** más de 570 libros de dominio público en español, por capítulos, que siguen donde los dejaste
 - **Tus propias fuentes:** listas M3U y cuentas Xtream
 - **Reproductor:** dentro de la ventana con aceleración por hardware, audio y subtítulos en un panel de tres columnas, el siguiente episodio solo, mini reproductor y ventana flotante siempre visible
 - **Perfiles:** cada uno con sus favoritos, listas, historial, tema e idioma; perfil Niños con PIN, solo con lo infantil
 - **A tu gusto:** modo claro, oscuro o automático, ocho temas, seis diseños de Inicio, 145 fondos y tres tamaños de interfaz: Escritorio, Intermedio y Televisor
-- **Teclado, ratón o mando**, en español o inglés
+- **Teclado, ratón, control remoto o mando**, en español o inglés
+- **Gratis:** sin cuentas, sin códigos y sin compras
 - **Nativa:** escrita en Rust con Dioxus y Blitz, sin navegador por dentro; la ventana abre en poco más de un segundo
 
 Las novedades de cada versión están en [Releases](https://github.com/DiegoFernandoLojanTenesaca/ruxer-tv-releases/releases).
@@ -71,6 +81,10 @@ En [la última versión](https://github.com/DiegoFernandoLojanTenesaca/ruxer-tv-
 | `ruxer-tv-<versión>-webos.ipk` | Televisores LG con webOS |
 
 Si no sabes qué APK usar, descarga el `universal`: pesa más, pero funciona en todos. La app se actualiza sola con el mismo formato que instalaste.
+
+### Reportar un problema
+
+Si algo falla o falta, abre un [issue](https://github.com/DiegoFernandoLojanTenesaca/ruxer-tv-releases/issues) con tu sistema, la versión (Ajustes > Acerca de) y qué pasó. Mira antes si ya hay uno igual.
 
 ### Instalar en Windows
 
@@ -124,6 +138,8 @@ Si no sabes qué APK usar, descarga el `universal`: pesa más, pero funciona en 
 
 **¿Necesito una cuenta?** No.
 
+**¿Cuesta algo?** No. Ruxer TV es gratis: no hay códigos, cuentas de pago ni compras, así que nadie puede vendértelos.
+
 ### Requisitos
 
 - Uno de los sistemas de [Qué descargar](#qué-descargar)
@@ -140,14 +156,18 @@ Sin cuenta, sin telemetría, sin servidores locales ni puertos abiertos. La bús
 - **Home that follows you:** a featured carousel and rows like Continue watching, Because you watched, More with an actor, Just added, Top rated, three genres a day, Short movies for tonight and Classics
 - **Mood and season rows:** For a laugh, For a good cry and Adrenaline; For this Christmas in December and Horror night in October
 - **Explore:** every genre and decade as a card, with kind filters and four ways to sort
-- **Movies and series:** over 23,000 movies and 8,900 series, with HD backdrops, title logos, IMDb rating, director and cast; what you left halfway picks up where it stopped, even after closing the app
-- **Live TV:** channels from around the world without repeats, a live preview, and pause and rewind up to 30 minutes
-- **Radio:** stations by country with 13 genres, an alarm and a sleep timer
+- **New today:** the new episodes of the series you have in Ruxer
+- **Movies and series:** over 31,000 movies and 11,000 series, with HD backdrops, title logos, IMDb rating, director and cast; what you left halfway picks up where it stopped, even after closing the app
+- **Anime:** over 4,400 titles by genre, year and sort, subtitled or dubbed
+- **Live TV:** channels from around the world without repeats, a live preview, what is on now and next on channels with a guide, and pause and rewind up to 30 minutes
+- **Radio:** stations by country with 13 genres, the song playing with its cover and lyrics, an alarm and a sleep timer
+- **Audiobooks:** over 570 public domain books in Spanish, by chapter, picking up where you left them
 - **Your own sources:** M3U lists and Xtream accounts
 - **Player:** inside the window with hardware decoding, audio and subtitles in a three-column panel, the next episode by itself, a mini player and an always-on-top floating window
 - **Profiles:** each with its favorites, lists, history, theme and language; a Kids profile with a PIN, with kids titles only
 - **Your look:** light, dark or automatic mode, eight themes, six Home layouts, 145 backgrounds and three interface sizes: Desktop, Medium and Television
-- **Keyboard, mouse or gamepad**, in Spanish or English
+- **Keyboard, mouse, remote control or gamepad**, in Spanish or English
+- **Free:** no accounts, no codes and no purchases
 - **Native:** written in Rust with Dioxus and Blitz, no browser inside; the window opens in just over a second
 
 What is new in each version is in [Releases](https://github.com/DiegoFernandoLojanTenesaca/ruxer-tv-releases/releases).
@@ -172,6 +192,10 @@ What is new in each version is in [Releases](https://github.com/DiegoFernandoLoj
 | `ruxer-tv-<version>-webos.ipk` | LG TVs with webOS |
 
 If you are not sure which APK to use, download the `universal` one: it is bigger, but it works on all of them. The app updates itself in the same format you installed.
+
+### Report a problem
+
+If something breaks or is missing, open an [issue](https://github.com/DiegoFernandoLojanTenesaca/ruxer-tv-releases/issues) with your system, the version (Settings > About) and what happened. Check first whether one already exists.
 
 ### Install on Windows
 
@@ -224,6 +248,8 @@ If you are not sure which APK to use, download the `universal` one: it is bigger
 **How do I uninstall it?** Windows Settings > Apps > Installed apps > Ruxer TV > Uninstall. Your data stays in case you come back; to remove everything, also delete the two folders above.
 
 **Do I need an account?** No.
+
+**Does it cost anything?** No. Ruxer TV is free: there are no codes, paid accounts or purchases, so nobody can sell them to you.
 
 ### Requirements
 
