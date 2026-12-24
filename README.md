@@ -25,16 +25,16 @@
     <td width="50%"><img src="docs/audiolibro.jpg" alt="Audiolibros por capítulos · Audiobooks by chapter"></td>
   </tr>
   <tr>
-    <td width="50%"><img src="docs/radio.jpg" alt="Radio en filas por país · Radio in rows by country"></td>
+    <td width="50%"><img src="docs/radio.jpg" alt="Radio en una lista por país · Radio as a list by country"></td>
     <td width="50%"><img src="docs/ajustes.jpg" alt="Modo, temas y diseños de Inicio · Mode, themes and Home layouts"></td>
   </tr>
   <tr>
     <td width="50%"><img src="docs/fondos.jpg" alt="Fondos · Backgrounds"></td>
-    <td width="50%"><img src="docs/pistas.jpg" alt="Audio y subtítulos en tres columnas · Audio and subtitles in three columns"></td>
+    <td width="50%"><img src="docs/pistas.jpg" alt="Audio y subtítulos desde el reproductor · Audio and subtitles from the player"></td>
   </tr>
   <tr>
-    <td width="50%"><img src="docs/escritorio.jpg" alt="Tamaño Escritorio · Desktop size"><p align="center"><sub>Escritorio · Desktop</sub></p></td>
-    <td width="50%"><img src="docs/televisor.jpg" alt="Tamaño Televisor · Television size"><p align="center"><sub>Televisor · Television</sub></p></td>
+    <td width="50%"><img src="docs/escritorio.jpg" alt="Tamaño Normal · Normal size"><p align="center"><sub>Normal</sub></p></td>
+    <td width="50%"><img src="docs/televisor.jpg" alt="Tamaño Muy grande · Extra large size"><p align="center"><sub>Muy grande · Extra large</sub></p></td>
   </tr>
 </table>
 
@@ -54,7 +54,7 @@
 - **Tus propias fuentes:** listas M3U y cuentas Xtream
 - **Reproductor:** dentro de la ventana con aceleración por hardware, audio y subtítulos en un panel de tres columnas, el siguiente episodio solo, mini reproductor y ventana flotante siempre visible
 - **Perfiles:** cada uno con sus favoritos, listas, historial, tema e idioma; perfil Niños con PIN, solo con lo infantil
-- **A tu gusto:** modo claro, oscuro o automático, ocho temas, seis diseños de Inicio, 145 fondos y tres tamaños de interfaz: Escritorio, Intermedio y Televisor
+- **A tu gusto:** modo claro, oscuro o automático, ocho temas, seis diseños de Inicio, 145 fondos y tres tamaños de interfaz: Normal, Grande y Muy grande
 - **Teclado, ratón, control remoto o mando**, en español o inglés
 - **Gratis:** sin cuentas, sin códigos y sin compras
 - **Nativa:** escrita en Rust con Dioxus y Blitz, sin navegador por dentro; la ventana abre en poco más de un segundo
@@ -130,7 +130,7 @@ Si algo falla o falta, abre un [issue](https://github.com/DiegoFernandoLojanTene
 
 ### Preguntas
 
-**¿Se ve muy grande o muy pequeña?** Ajustes > Apariencia > Tamaño de la interfaz: Escritorio para monitores, Intermedio en medio y Televisor para verla de lejos.
+**¿Se ve muy grande o muy pequeña?** Ajustes > Apariencia > Tamaño de la interfaz: Normal para monitores, Grande en medio y Muy grande para verla de lejos.
 
 **¿Dónde guarda mis cosas?** Perfiles, favoritos, listas, ajustes, el catálogo guardado y las copias de seguridad viven en `%APPDATA%\Ruxer TV`; las imágenes, en `%LOCALAPPDATA%\Ruxer TV`. Ajustes > Datos y caché hace copias de seguridad y limpia la caché.
 
@@ -165,7 +165,7 @@ Sin cuenta, sin telemetría, sin servidores locales ni puertos abiertos. La bús
 - **Your own sources:** M3U lists and Xtream accounts
 - **Player:** inside the window with hardware decoding, audio and subtitles in a three-column panel, the next episode by itself, a mini player and an always-on-top floating window
 - **Profiles:** each with its favorites, lists, history, theme and language; a Kids profile with a PIN, with kids titles only
-- **Your look:** light, dark or automatic mode, eight themes, six Home layouts, 145 backgrounds and three interface sizes: Desktop, Medium and Television
+- **Your look:** light, dark or automatic mode, eight themes, six Home layouts, 145 backgrounds and three interface sizes: Normal, Large and Extra large
 - **Keyboard, mouse, remote control or gamepad**, in Spanish or English
 - **Free:** no accounts, no codes and no purchases
 - **Native:** written in Rust with Dioxus and Blitz, no browser inside; the window opens in just over a second
@@ -241,7 +241,7 @@ If something breaks or is missing, open an [issue](https://github.com/DiegoFerna
 
 ### Questions
 
-**Too big or too small?** Settings > Appearance > Interface size: Desktop for monitors, Medium in between and Television to watch from the couch.
+**Too big or too small?** Settings > Appearance > Interface size: Normal for monitors, Large in between and Extra large to watch from the couch.
 
 **Where does it keep my things?** Profiles, favorites, lists, settings, the saved catalog and the backups live in `%APPDATA%\Ruxer TV`; images in `%LOCALAPPDATA%\Ruxer TV`. Settings > Data and cache makes backups and clears the cache.
 
