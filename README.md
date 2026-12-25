@@ -2,7 +2,7 @@
 
 <h1 align="center">Ruxer TV</h1>
 
-<p align="center">TV en vivo, películas, series, anime y radio para Windows, macOS, Linux, Android, televisores y el navegador, en una sola app liviana y gratis<br><sub>Live TV, movies, series, anime and radio for Windows, macOS, Linux, Android, TVs and the browser, in one light and free app</sub></p>
+<p align="center">TV en vivo, películas, series, anime, manga y radio para Windows, macOS, Linux, Android, televisores y el navegador, en una sola app liviana y gratis<br><sub>Live TV, movies, series, anime, manga and radio for Windows, macOS, Linux, Android, TVs and the browser, in one light and free app</sub></p>
 
 <p align="center"><a href="#español"><b>Español</b></a> · <a href="#english"><b>English</b></a></p>
 
@@ -23,6 +23,10 @@
   <tr>
     <td width="50%"><img src="docs/tv-guia.jpg" alt="TV en vivo con lo que dan ahora y lo que sigue · Live TV with what is on now and next"></td>
     <td width="50%"><img src="docs/audiolibro.jpg" alt="Audiolibros por capítulos · Audiobooks by chapter"></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/manga.jpg" alt="Ficha de un manga con su fuente y sus capítulos · A manga with its source and chapters"></td>
+    <td width="50%"><img src="docs/manga-lector.jpg" alt="Lector de manga a pantalla completa · Full-screen manga reader"><p align="center"><sub>Pepper & Carrot, David Revoy, CC BY 4.0</sub></p></td>
   </tr>
   <tr>
     <td width="50%"><img src="docs/radio.jpg" alt="Radio en una lista por país · Radio as a list by country"></td>
@@ -48,6 +52,7 @@
 - **Estrenos de hoy:** los capítulos nuevos de las series que tienes en Ruxer
 - **Películas y series:** más de 31.000 películas y 11.000 series, con fondos en HD, logo del título, nota de IMDb, dirección y reparto; lo que dejaste a medias sigue donde quedó, aunque cierres la app
 - **Anime:** más de 4.400 títulos por género, año y orden, subtitulado o doblado
+- **Manga:** en español de seis fuentes (MangaDex, MANGA Plus, WEBTOON, ZonaTMO, LectorManga y Pepper & Carrot), juntas o una por una, cada una con su crédito; lector a pantalla completa en tira o por páginas, sigue donde lo dejaste y avisa de los capítulos nuevos
 - **TV en vivo:** canales de todo el mundo sin repetidos, vista previa, lo que dan ahora y lo que sigue en los canales con guía, y pausa con retroceso de hasta 30 minutos
 - **Radio:** emisoras por país con 13 géneros, la canción que suena con su carátula y su letra, alarma y temporizador para dormir
 - **Audiolibros:** más de 570 libros de dominio público en español, por capítulos, que siguen donde los dejaste
@@ -159,6 +164,7 @@ Sin cuenta, sin telemetría, sin servidores locales ni puertos abiertos. La bús
 - **New today:** the new episodes of the series you have in Ruxer
 - **Movies and series:** over 31,000 movies and 11,000 series, with HD backdrops, title logos, IMDb rating, director and cast; what you left halfway picks up where it stopped, even after closing the app
 - **Anime:** over 4,400 titles by genre, year and sort, subtitled or dubbed
+- **Manga:** in Spanish from six sources (MangaDex, MANGA Plus, WEBTOON, ZonaTMO, LectorManga and Pepper & Carrot), together or one by one, each with its credit; a full-screen reader as a strip or page by page, picks up where you left it and tells you about new chapters
 - **Live TV:** channels from around the world without repeats, a live preview, what is on now and next on channels with a guide, and pause and rewind up to 30 minutes
 - **Radio:** stations by country with 13 genres, the song playing with its cover and lyrics, an alarm and a sleep timer
 - **Audiobooks:** over 570 public domain books in Spanish, by chapter, picking up where you left them
