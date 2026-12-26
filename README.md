@@ -21,6 +21,10 @@
 
 <table>
   <tr>
+    <td width="50%"><img src="docs/inicio.jpg" alt="Inicio con los partidos de hoy y el clima · Home with today's matches and the weather"></td>
+    <td width="50%"><img src="docs/inicio-tv.jpg" alt="Inicio en el televisor · Home on the TV"></td>
+  </tr>
+  <tr>
     <td width="50%"><img src="docs/tv-guia.jpg" alt="TV en vivo con lo que dan ahora y lo que sigue · Live TV with what is on now and next"></td>
     <td width="50%"><img src="docs/audiolibro.jpg" alt="Audiolibros por capítulos · Audiobooks by chapter"></td>
   </tr>
@@ -49,6 +53,8 @@
 - **Un Inicio que te sigue:** carrusel de destacadas y filas como Seguir viendo, Porque viste, Más con tu actor, Recién agregadas, Mejor valoradas, tres géneros al día, Películas cortas para esta noche y Clásicos
 - **Filas por ánimo y por temporada:** Para reír, Para llorar y Adrenalina; Para esta Navidad en diciembre y Noche de terror en octubre
 - **Explorar:** cada género y cada década en una tarjeta, con filtros por tipo y cuatro órdenes
+- **Hoy en deportes:** los partidos del día en Inicio, con escudos, hora local y marcador en vivo (fútbol, NBA, MLB, F1, UFC y tenis); al tocar uno se abre TV en vivo en Deportes
+- **El clima:** el de tu ciudad en la barra de arriba
 - **Estrenos de hoy:** los capítulos nuevos de las series que tienes en Ruxer
 - **Películas y series:** más de 31.000 películas y 11.000 series, con fondos en HD, logo del título, nota de IMDb, dirección y reparto; lo que dejaste a medias sigue donde quedó, aunque cierres la app
 - **Anime:** más de 4.400 títulos por género, año y orden, subtitulado o doblado
@@ -161,6 +167,8 @@ Sin cuenta, sin telemetría, sin servidores locales ni puertos abiertos. La bús
 - **Home that follows you:** a featured carousel and rows like Continue watching, Because you watched, More with an actor, Just added, Top rated, three genres a day, Short movies for tonight and Classics
 - **Mood and season rows:** For a laugh, For a good cry and Adrenaline; For this Christmas in December and Horror night in October
 - **Explore:** every genre and decade as a card, with kind filters and four ways to sort
+- **Today in sports:** the day's matches on Home, with crests, local time and live scores (football, NBA, MLB, F1, UFC and tennis); opening one takes you to Sports in live TV
+- **The weather:** your city's in the top bar
 - **New today:** the new episodes of the series you have in Ruxer
 - **Movies and series:** over 31,000 movies and 11,000 series, with HD backdrops, title logos, IMDb rating, director and cast; what you left halfway picks up where it stopped, even after closing the app
 - **Anime:** over 4,400 titles by genre, year and sort, subtitled or dubbed
