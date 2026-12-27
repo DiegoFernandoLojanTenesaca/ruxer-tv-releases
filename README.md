@@ -59,7 +59,7 @@
 - **Películas y series:** más de 31.000 películas y 11.000 series, con fondos en HD, logo del título, nota de IMDb, dirección y reparto; lo que dejaste a medias sigue donde quedó, aunque cierres la app
 - **Anime:** más de 4.400 títulos por género, año y orden, subtitulado o doblado
 - **Manga:** en español de seis fuentes (MangaDex, MANGA Plus, WEBTOON, ZonaTMO, LectorManga y Pepper & Carrot), juntas o una por una, cada una con su crédito; lector a pantalla completa en tira o por páginas, sigue donde lo dejaste y avisa de los capítulos nuevos
-- **TV en vivo:** canales de todo el mundo sin repetidos, vista previa, lo que dan ahora y lo que sigue en los canales con guía, y pausa con retroceso de hasta 30 minutos
+- **TV en vivo:** canales de todo el mundo sin repetidos, vista previa, lo que dan ahora y lo que sigue en los canales con guía, y pausa con retroceso de hasta 30 minutos; si un canal se congela pasa solo a otra de sus fuentes, y si se corta se reconecta
 - **Radio:** emisoras por país con 13 géneros, la canción que suena con su carátula y su letra, alarma y temporizador para dormir
 - **Audiolibros:** más de 570 libros de dominio público en español, por capítulos, que siguen donde los dejaste
 - **Tus propias fuentes:** listas M3U y cuentas Xtream
@@ -124,7 +124,9 @@ Si algo falla o falta, abre un [issue](https://github.com/DiegoFernandoLojanTene
 | Alt + ← / Alt + → | Atrás o adelante |
 | Espacio o K | Pausar o seguir, en el reproductor |
 | M | Silenciar |
-| ← / → | Saltar 5 segundos o cambiar de canal, con los controles ocultos |
+| ← / → | Saltar 10 segundos, o cambiar de canal en vivo |
+| ↑ / ↓ | Subir o bajar el volumen, en el reproductor |
+| Tab | Pasar a los botones del reproductor |
 | F | Pantalla completa del video |
 | F11 | Ventana en pantalla completa |
 
@@ -173,7 +175,7 @@ Sin cuenta, sin telemetría, sin servidores locales ni puertos abiertos. La bús
 - **Movies and series:** over 31,000 movies and 11,000 series, with HD backdrops, title logos, IMDb rating, director and cast; what you left halfway picks up where it stopped, even after closing the app
 - **Anime:** over 4,400 titles by genre, year and sort, subtitled or dubbed
 - **Manga:** in Spanish from six sources (MangaDex, MANGA Plus, WEBTOON, ZonaTMO, LectorManga and Pepper & Carrot), together or one by one, each with its credit; a full-screen reader as a strip or page by page, picks up where you left it and tells you about new chapters
-- **Live TV:** channels from around the world without repeats, a live preview, what is on now and next on channels with a guide, and pause and rewind up to 30 minutes
+- **Live TV:** channels from around the world without repeats, a live preview, what is on now and next on channels with a guide, and pause and rewind up to 30 minutes; a frozen channel moves to another of its streams by itself, and one that cuts off reconnects
 - **Radio:** stations by country with 13 genres, the song playing with its cover and lyrics, an alarm and a sleep timer
 - **Audiobooks:** over 570 public domain books in Spanish, by chapter, picking up where you left them
 - **Your own sources:** M3U lists and Xtream accounts
@@ -238,7 +240,9 @@ If something breaks or is missing, open an [issue](https://github.com/DiegoFerna
 | Alt + ← / Alt + → | Back or forward |
 | Space or K | Pause or resume, in the player |
 | M | Mute |
-| ← / → | Skip 5 seconds or change channel, with the controls hidden |
+| ← / → | Skip 10 seconds, or change the live channel |
+| ↑ / ↓ | Turn the volume up or down, in the player |
+| Tab | Go to the player buttons |
 | F | Video full screen |
 | F11 | Window full screen |
 
