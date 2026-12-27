@@ -53,7 +53,7 @@
 - **Un Inicio que te sigue:** carrusel de destacadas y filas como Seguir viendo, Porque viste, Más con tu actor, Recién agregadas, Mejor valoradas, tres géneros al día, Películas cortas para esta noche y Clásicos
 - **Filas por ánimo y por temporada:** Para reír, Para llorar y Adrenalina; Para esta Navidad en diciembre y Noche de terror en octubre
 - **Explorar:** cada género y cada década en una tarjeta, con filtros por tipo y cuatro órdenes
-- **Hoy en deportes:** los partidos del día en Inicio, con escudos, hora local y marcador en vivo (fútbol, NBA, MLB, F1, UFC y tenis); al tocar uno se abre TV en vivo en Deportes
+- **Hoy en deportes:** los partidos del día en Inicio, con escudos, hora local y marcador en vivo (fútbol, NBA, MLB, F1, UFC y tenis); cada uno dice en qué canal de la app va y al tocarlo se abre
 - **El clima:** el de tu ciudad en la barra de arriba
 - **Estrenos de hoy:** los capítulos nuevos de las series que tienes en Ruxer
 - **Películas y series:** más de 31.000 películas y 11.000 series, con fondos en HD, logo del título, nota de IMDb, dirección y reparto; lo que dejaste a medias sigue donde quedó, aunque cierres la app
@@ -64,9 +64,9 @@
 - **Audiolibros:** más de 570 libros de dominio público en español, por capítulos, que siguen donde los dejaste
 - **Tus propias fuentes:** listas M3U y cuentas Xtream
 - **Reproductor:** dentro de la ventana con aceleración por hardware, audio y subtítulos en un panel de tres columnas, el siguiente episodio solo, mini reproductor y ventana flotante siempre visible
-- **Perfiles:** cada uno con sus favoritos, listas, historial, tema e idioma; perfil Niños con PIN, solo con lo infantil
+- **Perfiles:** cada uno con sus favoritos, listas, historial, tema e idioma; perfil Niños con PIN, solo con lo infantil y con canales revisados uno por uno
 - **A tu gusto:** modo claro, oscuro o automático, ocho temas, seis diseños de Inicio, 145 fondos (en el televisor, el tema Ruxer empieza con el liso, que le exige menos al equipo) y tres tamaños de interfaz: Normal, Grande y Muy grande
-- **Teclado, ratón, control remoto o mando**, en español o inglés
+- **Teclado, ratón, control remoto o mando**, en español o inglés; en la computadora, Espacio pausa, las flechas a los lados saltan 10 segundos y las de arriba y abajo mueven el volumen
 - **Gratis:** sin cuentas, sin códigos y sin compras
 - **Nativa:** escrita en Rust con Dioxus y Blitz, sin navegador por dentro; la ventana abre en poco más de un segundo
 
@@ -167,7 +167,7 @@ Sin cuenta, sin telemetría, sin servidores locales ni puertos abiertos. La bús
 - **Home that follows you:** a featured carousel and rows like Continue watching, Because you watched, More with an actor, Just added, Top rated, three genres a day, Short movies for tonight and Classics
 - **Mood and season rows:** For a laugh, For a good cry and Adrenaline; For this Christmas in December and Horror night in October
 - **Explore:** every genre and decade as a card, with kind filters and four ways to sort
-- **Today in sports:** the day's matches on Home, with crests, local time and live scores (football, NBA, MLB, F1, UFC and tennis); opening one takes you to Sports in live TV
+- **Today in sports:** the day's matches on Home, with crests, local time and live scores (football, NBA, MLB, F1, UFC and tennis); each one says which channel in the app carries it and opens it
 - **The weather:** your city's in the top bar
 - **New today:** the new episodes of the series you have in Ruxer
 - **Movies and series:** over 31,000 movies and 11,000 series, with HD backdrops, title logos, IMDb rating, director and cast; what you left halfway picks up where it stopped, even after closing the app
@@ -178,9 +178,9 @@ Sin cuenta, sin telemetría, sin servidores locales ni puertos abiertos. La bús
 - **Audiobooks:** over 570 public domain books in Spanish, by chapter, picking up where you left them
 - **Your own sources:** M3U lists and Xtream accounts
 - **Player:** inside the window with hardware decoding, audio and subtitles in a three-column panel, the next episode by itself, a mini player and an always-on-top floating window
-- **Profiles:** each with its favorites, lists, history, theme and language; a Kids profile with a PIN, with kids titles only
+- **Profiles:** each with its favorites, lists, history, theme and language; a Kids profile with a PIN, with kids titles only and channels checked one by one
 - **Your look:** light, dark or automatic mode, eight themes, six Home layouts, 145 backgrounds (on a TV, the Ruxer theme starts with the plain one, which is lighter on the device) and three interface sizes: Normal, Large and Extra large
-- **Keyboard, mouse, remote control or gamepad**, in Spanish or English
+- **Keyboard, mouse, remote control or gamepad**, in Spanish or English; on a computer, Space pauses, the left and right arrows skip 10 seconds and the up and down ones turn the volume
 - **Free:** no accounts, no codes and no purchases
 - **Native:** written in Rust with Dioxus and Blitz, no browser inside; the window opens in just over a second
 
