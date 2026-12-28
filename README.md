@@ -145,6 +145,8 @@ Si algo falla o falta, abre un [issue](https://github.com/DiegoFernandoLojanTene
 
 **¿Se ve muy grande o muy pequeña?** Ajustes > Apariencia > Tamaño de la interfaz: Normal para monitores, Grande en medio y Muy grande para verla de lejos.
 
+**¿El televisor corta los bordes?** En televisores con Android, Ajustes > Apariencia > Margen de la pantalla: Pequeño o Grande, hasta que se vea completa.
+
 **¿Dónde guarda mis cosas?** Perfiles, favoritos, listas, ajustes, el catálogo guardado y las copias de seguridad viven en `%APPDATA%\Ruxer TV`; las imágenes, en `%LOCALAPPDATA%\Ruxer TV`. Ajustes > Datos y caché hace copias de seguridad y limpia la caché.
 
 **¿Cómo la desinstalo?** Configuración de Windows > Aplicaciones > Aplicaciones instaladas > Ruxer TV > Desinstalar. Tus datos quedan por si vuelves; para borrar todo, elimina también las dos carpetas de arriba.
@@ -260,6 +262,8 @@ If something breaks or is missing, open an [issue](https://github.com/DiegoFerna
 ### Questions
 
 **Too big or too small?** Settings > Appearance > Interface size: Normal for monitors, Large in between and Extra large to watch from the couch.
+
+**Does the TV cut off the edges?** On Android TVs, Settings > Appearance > Screen margin: Small or Large, until all of it shows.
 
 **Where does it keep my things?** Profiles, favorites, lists, settings, the saved catalog and the backups live in `%APPDATA%\Ruxer TV`; images in `%LOCALAPPDATA%\Ruxer TV`. Settings > Data and cache makes backups and clears the cache.
 
