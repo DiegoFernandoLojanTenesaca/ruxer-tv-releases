@@ -57,13 +57,13 @@
 - **El clima:** el de tu ciudad en la barra de arriba
 - **Estrenos de hoy:** los capítulos nuevos de las series que tienes en Ruxer
 - **Películas y series:** más de 31.000 películas y 11.000 series, con fondos en HD, logo del título, nota de IMDb, dirección y reparto; lo que dejaste a medias sigue donde quedó, aunque cierres la app
-- **Anime:** más de 4.400 títulos por género, año y orden, subtitulado o doblado
+- **Anime:** más de 4.400 títulos por género, año y orden; empieza doblado cuando hay doblaje y dentro del video se pasa a subtitulado sin perder el minuto
 - **Manga:** en español de seis fuentes (MangaDex, MANGA Plus, WEBTOON, ZonaTMO, LectorManga y Pepper & Carrot), juntas o una por una, cada una con su crédito; lector a pantalla completa en tira o por páginas, sigue donde lo dejaste y avisa de los capítulos nuevos
 - **TV en vivo:** canales de todo el mundo sin repetidos, vista previa, lo que dan ahora y lo que sigue en los canales con guía, y pausa con retroceso de hasta 30 minutos; si un canal se congela pasa solo a otra de sus fuentes, y si se corta se reconecta
 - **Radio:** emisoras por país con 13 géneros, la canción que suena con su carátula y su letra, alarma y temporizador para dormir
 - **Audiolibros:** más de 570 libros de dominio público en español, por capítulos, que siguen donde los dejaste
 - **Tus propias fuentes:** listas M3U y cuentas Xtream
-- **Reproductor:** dentro de la ventana con aceleración por hardware, audio y subtítulos en un panel de tres columnas, el siguiente episodio solo, mini reproductor y ventana flotante siempre visible
+- **Reproductor:** dentro de la ventana con aceleración por hardware, audio y subtítulos en un panel de tres columnas, el siguiente episodio solo, mini reproductor y ventana flotante siempre visible; en televisores con Android, uno que manda el video directo a la pantalla y va fluido en equipos lentos
 - **Perfiles:** cada uno con sus favoritos, listas, historial, tema e idioma; perfil Niños con PIN, solo con lo infantil y con canales revisados uno por uno
 - **A tu gusto:** modo claro, oscuro o automático, ocho temas, seis diseños de Inicio, 145 fondos (en el televisor, el tema Ruxer empieza con el liso, que le exige menos al equipo) y tres tamaños de interfaz: Normal, Grande y Muy grande
 - **Teclado, ratón, control remoto o mando**, en español o inglés; en la computadora, Espacio pausa, las flechas a los lados saltan 10 segundos y las de arriba y abajo mueven el volumen
@@ -147,6 +147,8 @@ Si algo falla o falta, abre un [issue](https://github.com/DiegoFernandoLojanTene
 
 **¿El televisor corta los bordes?** En televisores con Android, Ajustes > Apariencia > Margen de la pantalla: Pequeño o Grande, hasta que se vea completa.
 
+**¿El video va a tirones o no abre en el televisor?** En Android, Ajustes > Reproducción > Reproductor: Directo es el más liviano y Compatible abre más formatos y permite retroceder la TV en vivo. También se cambia dentro del video, en Calidad.
+
 **¿Dónde guarda mis cosas?** Perfiles, favoritos, listas, ajustes, el catálogo guardado y las copias de seguridad viven en `%APPDATA%\Ruxer TV`; las imágenes, en `%LOCALAPPDATA%\Ruxer TV`. Ajustes > Datos y caché hace copias de seguridad y limpia la caché.
 
 **¿Cómo la desinstalo?** Configuración de Windows > Aplicaciones > Aplicaciones instaladas > Ruxer TV > Desinstalar. Tus datos quedan por si vuelves; para borrar todo, elimina también las dos carpetas de arriba.
@@ -175,13 +177,13 @@ Sin cuenta, sin telemetría, sin servidores locales ni puertos abiertos. La bús
 - **The weather:** your city's in the top bar
 - **New today:** the new episodes of the series you have in Ruxer
 - **Movies and series:** over 31,000 movies and 11,000 series, with HD backdrops, title logos, IMDb rating, director and cast; what you left halfway picks up where it stopped, even after closing the app
-- **Anime:** over 4,400 titles by genre, year and sort, subtitled or dubbed
+- **Anime:** over 4,400 titles by genre, year and sort; it starts dubbed in Spanish when there is a dub, and switches to subtitled inside the video at the same minute
 - **Manga:** in Spanish from six sources (MangaDex, MANGA Plus, WEBTOON, ZonaTMO, LectorManga and Pepper & Carrot), together or one by one, each with its credit; a full-screen reader as a strip or page by page, picks up where you left it and tells you about new chapters
 - **Live TV:** channels from around the world without repeats, a live preview, what is on now and next on channels with a guide, and pause and rewind up to 30 minutes; a frozen channel moves to another of its streams by itself, and one that cuts off reconnects
 - **Radio:** stations by country with 13 genres, the song playing with its cover and lyrics, an alarm and a sleep timer
 - **Audiobooks:** over 570 public domain books in Spanish, by chapter, picking up where you left them
 - **Your own sources:** M3U lists and Xtream accounts
-- **Player:** inside the window with hardware decoding, audio and subtitles in a three-column panel, the next episode by itself, a mini player and an always-on-top floating window
+- **Player:** inside the window with hardware decoding, audio and subtitles in a three-column panel, the next episode by itself, a mini player and an always-on-top floating window; on Android TVs, one that sends the video straight to the screen and runs smoothly on slow devices
 - **Profiles:** each with its favorites, lists, history, theme and language; a Kids profile with a PIN, with kids titles only and channels checked one by one
 - **Your look:** light, dark or automatic mode, eight themes, six Home layouts, 145 backgrounds (on a TV, the Ruxer theme starts with the plain one, which is lighter on the device) and three interface sizes: Normal, Large and Extra large
 - **Keyboard, mouse, remote control or gamepad**, in Spanish or English; on a computer, Space pauses, the left and right arrows skip 10 seconds and the up and down ones turn the volume
@@ -264,6 +266,8 @@ If something breaks or is missing, open an [issue](https://github.com/DiegoFerna
 **Too big or too small?** Settings > Appearance > Interface size: Normal for monitors, Large in between and Extra large to watch from the couch.
 
 **Does the TV cut off the edges?** On Android TVs, Settings > Appearance > Screen margin: Small or Large, until all of it shows.
+
+**Does video stutter or not open on the TV?** On Android, Settings > Playback > Player: Direct is the lightest, and Compatible opens more formats and can rewind live TV. It also changes inside the video, in Quality.
 
 **Where does it keep my things?** Profiles, favorites, lists, settings, the saved catalog and the backups live in `%APPDATA%\Ruxer TV`; images in `%LOCALAPPDATA%\Ruxer TV`. Settings > Data and cache makes backups and clears the cache.
 
