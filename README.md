@@ -103,6 +103,13 @@ Si algo falla o falta, abre un [issue](https://github.com/DiegoFernandoLojanTene
 2. Ábrelo. Se instala para tu usuario en `%LOCALAPPDATA%\Programs\Ruxer TV`, sin pedir permisos de administrador, con su acceso en el menú Inicio
 3. El instalador no está firmado, así que Windows SmartScreen avisa la primera vez: **Más información > Ejecutar de todas formas**
 
+### Instalar en Chrome, Edge y otros navegadores
+
+1. Baja `ruxer-tv-<versión>-extension.zip` de la [última versión](https://github.com/DiegoFernandoLojanTenesaca/ruxer-tv-releases/releases/latest)
+2. Descomprímelo en una carpeta nueva, solo para la extensión, y no la borres después: el navegador la usa desde ahí
+3. Abre `chrome://extensions` (en Edge, `edge://extensions`) y activa **Modo de desarrollador**
+4. Pulsa **Cargar extensión sin empaquetar** y elige esa carpeta, la que tiene dentro `manifest.json`. Si eliges Descargas, el navegador la rechaza por los otros archivos que hay ahí
+
 ### Actualizaciones
 
 - Unos segundos después de abrir, la app busca en este repositorio si hay una versión nueva y pregunta antes de instalarla, con sus novedades
@@ -222,6 +229,13 @@ If something breaks or is missing, open an [issue](https://github.com/DiegoFerna
 1. Download `ruxer-tv-<version>-setup.exe` from the [latest release](https://github.com/DiegoFernandoLojanTenesaca/ruxer-tv-releases/releases/latest)
 2. Open it. It installs for your user in `%LOCALAPPDATA%\Programs\Ruxer TV`, without admin rights, with a Start menu shortcut
 3. The installer is not signed, so Windows SmartScreen warns the first time: **More info > Run anyway**
+
+### Install on Chrome, Edge and other browsers
+
+1. Download `ruxer-tv-<version>-extension.zip` from the [latest release](https://github.com/DiegoFernandoLojanTenesaca/ruxer-tv-releases/releases/latest)
+2. Unzip it into a new folder, only for the extension, and keep it there: the browser runs it from that folder
+3. Open `chrome://extensions` (`edge://extensions` in Edge) and turn on **Developer mode**
+4. Click **Load unpacked** and pick that folder, the one with `manifest.json` inside. If you pick Downloads, the browser rejects it because of the other files there
 
 ### Updates
 
