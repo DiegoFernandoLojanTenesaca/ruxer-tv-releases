@@ -154,7 +154,7 @@ Si algo falla o falta, abre un [issue](https://github.com/DiegoFernandoLojanTene
 
 **¿El video va a tirones o no abre en el televisor?** En Android, Ajustes > Reproducción > Reproductor: Directo es el más liviano y Compatible abre más formatos y permite retroceder la TV en vivo. También se cambia dentro del video, en Calidad.
 
-**¿Va lenta o tu equipo tiene poca memoria?** En la computadora, apaga Ajustes > Rendimiento > Aceleración por hardware: en Inicio baja de unos 470 a 290 MB, a cambio de usar más el procesador con los videos. Ahí mismo se apaga la vista previa de TV en vivo.
+**¿Va lenta o tu equipo tiene poca memoria?** En la computadora, apaga Ajustes > Rendimiento > Aceleración por hardware: en Inicio baja de unos 470 a 290 MB, a cambio de usar más el procesador con los videos. Ahí mismo se apaga la vista previa de TV en vivo. En televisores y TV box con Android ya viene apagada, e Inicio usa entre 170 y 230 MB.
 
 **¿Dónde guarda mis cosas?** Perfiles, favoritos, listas, ajustes, el catálogo guardado y las copias de seguridad viven en `%APPDATA%\Ruxer TV`; las imágenes, en `%LOCALAPPDATA%\Ruxer TV`. Ajustes > Datos y caché hace copias de seguridad y limpia la caché.
 
@@ -281,7 +281,7 @@ If something breaks or is missing, open an [issue](https://github.com/DiegoFerna
 
 **Does video stutter or not open on the TV?** On Android, Settings > Playback > Player: Direct is the lightest, and Compatible opens more formats and can rewind live TV. It also changes inside the video, in Quality.
 
-**Slow, or short on memory?** On a computer, turn off Settings > Performance > Hardware acceleration: Home goes from about 470 to 290 MB, in exchange for more processor use with videos. The Live TV preview turns off there too.
+**Slow, or short on memory?** On a computer, turn off Settings > Performance > Hardware acceleration: Home goes from about 470 to 290 MB, in exchange for more processor use with videos. The Live TV preview turns off there too. On Android TVs and TV boxes it is already off, and Home uses 170 to 230 MB.
 
 **Where does it keep my things?** Profiles, favorites, lists, settings, the saved catalog and the backups live in `%APPDATA%\Ruxer TV`; images in `%LOCALAPPDATA%\Ruxer TV`. Settings > Data and cache makes backups and clears the cache.
 
