@@ -116,6 +116,8 @@ Si algo falla o falta, abre un [issue](https://github.com/DiegoFernandoLojanTene
 - **Actualizar ahora** la baja, comprueba su SHA-256, la instala encima y vuelve a abrir la app
 - Ajustes > Acerca de > Buscar actualizaciones lo revisa cuando quieras
 - Los perfiles, favoritos y ajustes se conservan
+- **En el navegador**, la primera vez eliges la carpeta de la extensión y aceptas que Ruxer TV la edite. Si más adelante vuelve a preguntar, pulsa **Permitir en cada visita** y se actualiza con un solo clic
+- La extensión 1.0.27 y las anteriores no saben actualizarse. Hazlo a mano una sola vez: descomprime el ZIP nuevo en la misma carpeta, reemplaza los archivos y pulsa el botón de recargar de Ruxer TV en `chrome://extensions`. No la quites ni uses otra carpeta, porque se borrarían tus perfiles y favoritos
 
 ### Atajos
 
@@ -243,6 +245,8 @@ If something breaks or is missing, open an [issue](https://github.com/DiegoFerna
 - **Update now** downloads it, checks its SHA-256, installs it on top and opens the app again
 - Settings > About > Check for updates looks whenever you want
 - Profiles, favorites and settings are kept
+- **In the browser**, the first time you choose the folder of the extension and let Ruxer TV edit it. If it asks again later, click **Allow on every visit** and it updates with a single click
+- Extension 1.0.27 and earlier cannot update themselves. Do it by hand only once: unzip the new ZIP into the same folder, replace the files and click the reload button of Ruxer TV in `chrome://extensions`. Do not remove it or use another folder, because your profiles and favorites would be deleted
 
 ### Shortcuts
 
