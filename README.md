@@ -65,7 +65,7 @@
 - **Tus propias fuentes:** listas M3U y cuentas Xtream
 - **Reproductor:** dentro de la ventana con aceleración por hardware, audio y subtítulos en un panel de tres columnas, el siguiente episodio solo, mini reproductor y ventana flotante siempre visible; en televisores con Android, uno que manda el video directo a la pantalla y va fluido en equipos lentos
 - **Perfiles:** cada uno con sus favoritos, listas, historial, tema e idioma; perfil Niños con PIN, solo con lo infantil y con canales revisados uno por uno
-- **A tu gusto:** modo claro, oscuro o automático, ocho temas, seis diseños de Inicio, 145 fondos (en el televisor, el tema Ruxer empieza con el liso, que le exige menos al equipo) y tres tamaños de interfaz: Normal, Grande y Muy grande
+- **A tu gusto:** modo claro, oscuro o automático, ocho temas, seis diseños de Inicio, 145 fondos (en Android, en LG y en la extensión se bajan cuando los ves; en el televisor, el tema Ruxer empieza con el liso, que le exige menos al equipo) y tres tamaños de interfaz: Normal, Grande y Muy grande
 - **Teclado, ratón, control remoto o mando**, en español o inglés; en la computadora, Espacio pausa, las flechas a los lados saltan 10 segundos y las de arriba y abajo mueven el volumen
 - **Con lector de pantalla:** TalkBack lee la app desde Android 12 y la maneja, con gestos o con el control remoto
 - **Gratis:** sin cuentas, sin códigos y sin compras
@@ -195,7 +195,7 @@ Sin cuenta, sin telemetría, sin servidores locales ni puertos abiertos. La bús
 - **Your own sources:** M3U lists and Xtream accounts
 - **Player:** inside the window with hardware decoding, audio and subtitles in a three-column panel, the next episode by itself, a mini player and an always-on-top floating window; on Android TVs, one that sends the video straight to the screen and runs smoothly on slow devices
 - **Profiles:** each with its favorites, lists, history, theme and language; a Kids profile with a PIN, with kids titles only and channels checked one by one
-- **Your look:** light, dark or automatic mode, eight themes, six Home layouts, 145 backgrounds (on a TV, the Ruxer theme starts with the plain one, which is lighter on the device) and three interface sizes: Normal, Large and Extra large
+- **Your look:** light, dark or automatic mode, eight themes, six Home layouts, 145 backgrounds (on Android, on LG and in the extension they download when you see them; on a TV, the Ruxer theme starts with the plain one, which is lighter on the device) and three interface sizes: Normal, Large and Extra large
 - **Keyboard, mouse, remote control or gamepad**, in Spanish or English; on a computer, Space pauses, the left and right arrows skip 10 seconds and the up and down ones turn the volume
 - **With a screen reader:** TalkBack reads the app from Android 12 on and controls it, with gestures or with the remote
 - **Free:** no accounts, no codes and no purchases
