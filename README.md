@@ -67,6 +67,7 @@
 - **Perfiles:** cada uno con sus favoritos, listas, historial, tema e idioma; perfil Niños con PIN, solo con lo infantil y con canales revisados uno por uno
 - **A tu gusto:** modo claro, oscuro o automático, ocho temas, seis diseños de Inicio, 145 fondos (en el televisor, el tema Ruxer empieza con el liso, que le exige menos al equipo) y tres tamaños de interfaz: Normal, Grande y Muy grande
 - **Teclado, ratón, control remoto o mando**, en español o inglés; en la computadora, Espacio pausa, las flechas a los lados saltan 10 segundos y las de arriba y abajo mueven el volumen
+- **Con lector de pantalla:** TalkBack lee la app en Android y la maneja, con gestos o con el control remoto
 - **Gratis:** sin cuentas, sin códigos y sin compras
 - **Nativa:** escrita en Rust con Dioxus y Blitz, sin navegador por dentro; la ventana abre en poco más de un segundo
 
@@ -196,6 +197,7 @@ Sin cuenta, sin telemetría, sin servidores locales ni puertos abiertos. La bús
 - **Profiles:** each with its favorites, lists, history, theme and language; a Kids profile with a PIN, with kids titles only and channels checked one by one
 - **Your look:** light, dark or automatic mode, eight themes, six Home layouts, 145 backgrounds (on a TV, the Ruxer theme starts with the plain one, which is lighter on the device) and three interface sizes: Normal, Large and Extra large
 - **Keyboard, mouse, remote control or gamepad**, in Spanish or English; on a computer, Space pauses, the left and right arrows skip 10 seconds and the up and down ones turn the volume
+- **With a screen reader:** TalkBack reads the app on Android and controls it, with gestures or with the remote
 - **Free:** no accounts, no codes and no purchases
 - **Native:** written in Rust with Dioxus and Blitz, no browser inside; the window opens in just over a second
 
