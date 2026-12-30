@@ -85,8 +85,8 @@ En [la última versión](https://github.com/DiegoFernandoLojanTenesaca/ruxer-tv-
 | `ruxer-tv-<versión>-linux-x86_64.AppImage` | Cualquier Linux de 64 bits con procesador Intel o AMD, sin instalar |
 | `ruxer-tv-<versión>-linux-x86_64.deb` | Debian 12, Ubuntu 22.04, Linux Mint y derivados, o más nuevos |
 | `ruxer-tv-<versión>-linux-x86_64.rpm` | Fedora, openSUSE y otros Linux con paquetes rpm |
-| `ruxer-tv-<versión>-android-universal.apk` | Cualquier teléfono, tableta o televisor con Android 8 o más nuevo; trae las tres versiones de abajo y Android usa la de tu equipo |
-| `ruxer-tv-<versión>-android-aarch64.apk` | Casi todos los teléfonos, tabletas y televisores con Android 8 o más nuevo |
+| `ruxer-tv-<versión>-android-universal.apk` | Cualquier teléfono, tableta o televisor con Android 7 o más nuevo; trae las tres versiones de abajo y Android usa la de tu equipo |
+| `ruxer-tv-<versión>-android-aarch64.apk` | Casi todos los teléfonos, tabletas y televisores con Android 7 o más nuevo |
 | `ruxer-tv-<versión>-android-arm.apk` | Cajas de TV y teléfonos Android viejos de 32 bits |
 | `ruxer-tv-<versión>-android-x86_64.apk` | Emuladores de Android y equipos Android con procesador Intel o AMD |
 | `ruxer-tv-<versión>-extension.zip` | Chrome, Edge y otros navegadores basados en Chromium |
@@ -215,8 +215,8 @@ What is new in each version is in [Releases](https://github.com/DiegoFernandoLoj
 | `ruxer-tv-<version>-linux-x86_64.AppImage` | Any 64-bit Linux on Intel or AMD, nothing to install |
 | `ruxer-tv-<version>-linux-x86_64.deb` | Debian 12, Ubuntu 22.04, Linux Mint and derivatives, or newer |
 | `ruxer-tv-<version>-linux-x86_64.rpm` | Fedora, openSUSE and other Linux with rpm packages |
-| `ruxer-tv-<version>-android-universal.apk` | Any phone, tablet or TV with Android 8 or newer; it carries the three builds below and Android uses the one for your device |
-| `ruxer-tv-<version>-android-aarch64.apk` | Almost every phone, tablet and TV with Android 8 or newer |
+| `ruxer-tv-<version>-android-universal.apk` | Any phone, tablet or TV with Android 7 or newer; it carries the three builds below and Android uses the one for your device |
+| `ruxer-tv-<version>-android-aarch64.apk` | Almost every phone, tablet and TV with Android 7 or newer |
 | `ruxer-tv-<version>-android-arm.apk` | Older 32-bit TV boxes and Android phones |
 | `ruxer-tv-<version>-android-x86_64.apk` | Android emulators and Android devices with Intel or AMD processors |
 | `ruxer-tv-<version>-extension.zip` | Chrome, Edge and other Chromium browsers |
